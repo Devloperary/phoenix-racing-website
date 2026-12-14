@@ -1,0 +1,230 @@
+/* Front-page opening (Preloader.tsx). Imported in order by app/globals.css. */
+
+/* ---------- Opening: precharge counter → crest → car drive-in → hero ---------- */
+
+.opening {
+  display: none;
+}
+.js .opening {
+  display: block;
+  touch-action: none;
+}
+.js.intro-seen .opening {
+  display: none;
+}
+
+.js:not(.intro-seen) .site-header .brand img {
+  opacity: 0;
+}
+/* during the opening the header sits above the black so the crest can land in it */
+.js:not(.intro-seen) .site-header {
+  z-index: 130;
+}
+.js:not(.intro-seen) .site-header .brand-name,
+.js:not(.intro-seen) .site-header .menu-button {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.js.nav-in .site-header .brand-name,
+.js.nav-in .site-header .menu-button {
+  opacity: 1;
+}
+.pl-defs {
+  position: absolute;
+}
+
+.pl {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  overflow: hidden;
+  background-color: var(--navy);
+  background-image:
+    linear-gradient(rgba(70, 136, 189, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(70, 136, 189, 0.07) 1px, transparent 1px);
+  background-size: 96px 96px;
+  background-position: center;
+}
+.pl-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.pl-morph {
+  position: relative;
+  will-change: transform;
+}
+.pl-bar,
+.pl-flash,
+.pl-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  will-change: transform, opacity;
+}
+.pl-bar {
+  width: min(46vw, 360px);
+  height: 2px;
+  background: rgba(131, 215, 234, 0.18);
+  overflow: hidden;
+}
+.pl-bar__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--ice);
+  box-shadow: 0 0 18px 1px rgba(131, 215, 234, 0.7);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.pl-flash {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 40px 10px rgba(131, 215, 234, 0.8);
+}
+.pl-logo {
+  width: 168px;
+  height: 168px;
+  display: grid;
+  place-items: center;
+}
+.pl-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 34px rgba(70, 136, 189, 0.55));
+}
+.pl-label {
+  position: fixed;
+  left: clamp(20px, 4vw, 54px);
+  bottom: calc(clamp(8px, 3vh, 40px) + clamp(3.6rem, 12vw, 9.5rem) + 6px);
+  margin: 0;
+  opacity: 0;
+  color: var(--arc-2);
+  font: 500 0.9rem var(--body);
+}
+.pl-count {
+  position: fixed;
+  left: clamp(20px, 4vw, 54px);
+  bottom: clamp(8px, 3vh, 40px);
+  display: flex;
+  align-items: flex-end;
+  font-family: var(--font-num), "Anton", sans-serif;
+  color: #fff;
+  font-size: clamp(3.6rem, 12vw, 9.5rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.pl-count .d {
+  display: inline-block;
+  min-width: 0.6em;
+  text-align: center;
+}
+
+/* the car layer sits above the black, so the wipe can follow it */
+.pl-road {
+  position: fixed;
+  inset: 0;
+  z-index: 121;
+  pointer-events: none;
+  overflow: hidden;
+}
+.pl-car {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: min(78vw, 1040px);
+  translate: 0 -46%;
+  will-change: transform;
+}
+.pl-car-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: url(#pl-motion);
+}
+.pl-car-refl {
+  position: absolute;
+  left: 0;
+  top: 97%;
+  width: 100%;
+  height: auto;
+  transform: scaleY(-1);
+  transform-origin: top;
+  opacity: 0.16;
+  filter: url(#pl-motion);
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 42%);
+  mask-image: linear-gradient(to top, #000, transparent 42%);
+}
+.pl-ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% + min(78vw, 1040px) * 0.2345);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(131, 215, 234, 0.55) 30%, rgba(131, 215, 234, 0.55) 70%, transparent);
+}
+.pl-car-shadow {
+  position: absolute;
+  left: 6%;
+  right: 4%;
+  bottom: 1.5%;
+  height: 9%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.85), transparent);
+  filter: blur(6px);
+}
+.pl-streak {
+  position: absolute;
+  left: 92%;
+  height: 1px;
+  width: 46vw;
+  background: linear-gradient(90deg, rgba(131, 215, 234, 0.85), transparent);
+  transform-origin: left;
+}
+.pl-streak:nth-of-type(1) {
+  top: 34%;
+}
+.pl-streak:nth-of-type(2) {
+  top: 52%;
+  width: 34vw;
+}
+.pl-streak:nth-of-type(3) {
+  top: 68%;
+  width: 52vw;
+}
+.pl-streak:nth-of-type(4) {
+  top: 86%;
+  width: 28vw;
+}
+
+.pl-skip {
+  position: fixed;
+  right: clamp(18px, 4vw, 40px);
+  bottom: clamp(16px, 4vh, 34px);
+  z-index: 125;
+  visibility: hidden;
+  opacity: 0;
+  font: 500 0.8rem var(--body);
+  color: #cfd3da;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 9px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.pl-skip:hover {
+  border-color: var(--arc);
+  color: #fff;
+}
+@media (max-width: 900px) {
+  .pl-car {
+    width: 96vw;
+  }
+  .pl-ground {
+    top: calc(50% + 96vw * 0.2345);
+  }
+}

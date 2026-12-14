@@ -1,0 +1,73 @@
+/* Ambient light behind every page (Ambient.tsx). Imported in order by app/globals.css. */
+
+/* Ambient light behind every page (components/Ambient.tsx). It sits under all content, so it only
+   shows where a section has no photo or fill of its own. */
+.amb {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.amb > span {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+/* floodlight from above */
+.amb-flood {
+  left: -10vw;
+  top: -55vh;
+  width: 120vw;
+  height: 110vh;
+  background: radial-gradient(closest-side, rgba(70, 110, 200, 0.5), rgba(48, 75, 142, 0.18) 55%, transparent);
+}
+/* cooler glow from below */
+.amb-low {
+  left: 15vw;
+  bottom: -60vh;
+  width: 90vw;
+  height: 95vh;
+  background: radial-gradient(closest-side, rgba(66, 158, 173, 0.24), rgba(66, 158, 173, 0.07) 60%, transparent);
+}
+/* spotlight under the pointer */
+.amb-spot {
+  left: -320px;
+  top: -320px;
+  width: 640px;
+  height: 640px;
+  background: radial-gradient(closest-side, rgba(131, 215, 234, 0.11), rgba(131, 215, 234, 0.03) 60%, transparent);
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.amb.has-spot .amb-spot { opacity: 1; }
+/* stage beams from the two top corners: narrow at the lamp, wide and faded at the far end */
+.amb > .amb-beam {
+  top: -12vh;
+  width: 34vw;
+  height: 140vh;
+  border-radius: 0;
+  transform-origin: 50% 0;
+  filter: blur(22px); /* blurs the cut shape below, so the beam's edges are soft */
+}
+.amb-beam::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(131, 215, 234, 0.16), rgba(131, 215, 234, 0.05) 45%, transparent 85%);
+  clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
+}
+.amb-beam-l { left: -10vw; transform: rotate(-24deg); }
+.amb-beam-r { right: -10vw; transform: rotate(24deg); }
+@media (max-width: 760px) {
+  .amb > .amb-beam { width: 70vw; opacity: 0.7; }
+}
+/* fine grain over the light so the gradients never band */
+.amb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}

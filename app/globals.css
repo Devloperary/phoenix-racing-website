@@ -1,0 +1,23 @@
+/* The site's styles, split by part of the site. Order matters: later files can override earlier ones,
+   so keep this list in this order and add new files where their rules belong. */
+@import "./styles/base.css";
+@import "./styles/header.css";
+@import "./styles/buttons.css";
+@import "./styles/layout.css";
+@import "./styles/preloader.css";
+@import "./styles/hero.css";
+@import "./styles/galleries.css";
+@import "./styles/blueprint.css";
+@import "./styles/ashwath.css";
+@import "./styles/garage.css";
+@import "./styles/inner-pages.css";
+@import "./styles/home.css";
+@import "./styles/cards.css";
+@import "./styles/crew-orbit.css";
+@import "./styles/honours.css";
+@import "./styles/ambient.css";
+@import "./styles/hero-figures.css";
+@import "./styles/car-stage.css";
+@import "./styles/blueprint-details.css";
+@import "./styles/inside-ashwath.css";
+@import "./styles/crew-figures.css";

@@ -1,0 +1,7 @@
+# Store text files with Unix line endings, so Windows and Linux (Vercel) agree
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.mp4 binary
+*.woff2 binary

@@ -1,0 +1,241 @@
+/* Member cards, partner cards, shutter, advisory, footer partner call. Imported in order by app/globals.css. */
+
+/* Crew: member cards, grouped by department */
+.mgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 28px 20px;
+}
+.mcard h3 {
+  margin: 14px 0 2px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.015em;
+}
+.mcard-photo {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #0c2539;
+  display: grid;
+  place-items: center;
+}
+.mcard-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mcard:hover .mcard-photo img {
+  transform: scale(1.04);
+}
+.mcard-photo span {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 3rem;
+  letter-spacing: -0.04em;
+  color: var(--steel);
+}
+.mcard-pos {
+  margin: 0;
+  color: var(--sky);
+  font-size: 0.92rem;
+}
+.mcard-links {
+  display: flex;
+  gap: 6px;
+  margin: 10px 0 0;
+}
+.mcard-links a {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  color: var(--paper);
+  transition: border-color 0.25s, color 0.25s;
+}
+.mcard-links a:hover {
+  border-color: var(--sky);
+  color: var(--sky);
+}
+.mcard-links svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+.mcard-links .fill {
+  fill: currentColor;
+  stroke: none;
+}
+@media (max-width: 560px) {
+  .mgrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 12px;
+  }
+}
+.mcard-area {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+/* cards settle in whenever the filter changes */
+.mgrid .mcard {
+  animation: card-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.mgrid .mcard:nth-child(n + 2) { animation-delay: 30ms; }
+.mgrid .mcard:nth-child(n + 4) { animation-delay: 60ms; }
+.mgrid .mcard:nth-child(n + 6) { animation-delay: 90ms; }
+.mgrid .mcard:nth-child(n + 8) { animation-delay: 120ms; }
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mgrid .mcard {
+    animation: none;
+  }
+}
+
+/* Partners: a card per current partner */
+.pcards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.pcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 240px;
+  padding: clamp(22px, 2.4vw, 32px);
+  border-radius: 6px;
+  background: #0c2539;
+  overflow: hidden;
+}
+.pcard-gave {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border: 1px solid var(--steel);
+  border-radius: 999px;
+  color: var(--sky);
+  font-size: 0.82rem;
+}
+.pcard h3 {
+  margin: 10px 0 0;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.pcard p {
+  margin: 0;
+  color: rgba(232, 238, 240, 0.8);
+}
+.pcard img {
+  margin-top: auto;
+  width: auto;
+  height: 28px;
+  align-self: flex-start;
+  opacity: 0.85;
+}
+
+/* Shutter: a slatted panel covers the tile and rolls up when it scrolls into view */
+.js .shutter {
+  position: relative;
+  overflow: hidden;
+}
+.js .shutter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    repeating-linear-gradient(to bottom, #12324b 0 10px, #0a2438 10px 12px);
+  transform: translateY(0);
+  transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1);
+  pointer-events: none;
+}
+.js .shutter.is-open::before {
+  transform: translateY(-101%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .shutter::before {
+    display: none;
+  }
+}
+
+/* Crew: the advisory committee reads as a quieter second group */
+.advisory {
+  margin-top: clamp(24px, 4vw, 56px);
+  border-top: 1px solid var(--rule);
+}
+.mgrid-quiet {
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+}
+/* phones: two per row, the same as The Team (this rule must stay after the one above) */
+@media (max-width: 560px) {
+  .mgrid-quiet { grid-template-columns: 1fr 1fr; }
+}
+.mgrid-quiet .mcard-photo img {
+  filter: saturate(0.6);
+  transition: filter 0.4s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mgrid-quiet .mcard:hover .mcard-photo img {
+  filter: none;
+}
+
+@media (max-width: 900px) {
+  .pcards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .pcards {
+    grid-template-columns: 1fr;
+  }
+  .pcard {
+    min-height: 0;
+  }
+}
+
+/* Footer: the partner call sits above everything else */
+.ft-partner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px 32px;
+  margin-bottom: clamp(40px, 5vw, 64px);
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: 6px;
+  background: var(--indigo);
+}
+.ft-partner p {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(1.8rem, 4vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--paper);
+}
+.ft-partner b {
+  color: var(--sky);
+}
+
+/* the partner banner would repeat the hero's button on the Partners page itself */
+body:has(main[data-page="partners"]) .ft-partner {
+  display: none;
+}

@@ -1,0 +1,27 @@
+# Built and installed files (made again by `npm install` and `npm run build`)
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Secrets
+.env*
+
+# Source material the site doesn't load: CAD files, original photos, old copies (they stay on the team PC)
+assets/
+*.STEP
+*.step
+*.SLDASM
+*.SLDPRT
+
+# Working files and AI-tool folders
+.scratch/
+.claude/
+.agents/
+skills-lock.json
+
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini

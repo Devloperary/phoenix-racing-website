@@ -1,0 +1,65 @@
+/* Gallery strip (Ashwath) and Show Run (Crew). Imported in order by app/globals.css. */
+
+/* ---------- Gallery strip ---------- */
+
+.gallery .lede {
+  margin-bottom: 32px;
+}
+.gallery-strip {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--sheet-inset-x) 12px;
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.gallery-strip::-webkit-scrollbar {
+  display: none;
+}
+.gallery-strip li {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+.gallery-strip img {
+  display: block;
+  height: clamp(260px, 42vw, 520px);
+  width: auto;
+}
+
+/* Show Run (Crew): photos run sideways by themselves, endlessly, with no scrollbar */
+.show-run {
+  display: flex;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.show-run ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 16px 0 0;
+  display: flex;
+  gap: 16px;
+  flex: none;
+  animation: show-run 60s linear infinite;
+}
+.show-run li {
+  flex: none;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.show-run img {
+  display: block;
+  height: clamp(220px, 34vw, 440px);
+  width: auto;
+}
+@keyframes show-run {
+  to { transform: translateX(-100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* still: one row you can swipe, scrollbar hidden */
+  .show-run { overflow-x: auto; scrollbar-width: none; mask-image: none; }
+  .show-run::-webkit-scrollbar { display: none; }
+  .show-run ul { animation: none; }
+  .show-run ul[aria-hidden="true"] { display: none; }
+}

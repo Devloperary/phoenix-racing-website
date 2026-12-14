@@ -1,0 +1,211 @@
+/* Crew: department orbit band (CrewGrid.tsx). Imported in order by app/globals.css. */
+
+/* The Team band (Crew page): Ashwath in the middle, the departments on an orbit round it,
+   over a dark workshop photo that fills the screen */
+.sec-team { padding-top: 0; }
+.dw {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  padding: clamp(56px, 8vw, 96px) 0 clamp(40px, 6vw, 72px);
+  margin-bottom: clamp(48px, 7vw, 88px);
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 55%, rgba(48, 75, 142, 0.38), transparent 70%),
+    linear-gradient(180deg, var(--navy) 0%, rgba(7, 27, 43, 0.82) 18%, rgba(7, 27, 43, 0.86) 82%, var(--navy) 100%),
+    url("/images/garage-pit.webp") center 40% / cover no-repeat;
+}
+/* a faint drawing-board grain over the photo */
+.dw::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgba(131, 215, 234, 0.09) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 65% at 50% 55%, #000 30%, transparent 75%);
+}
+.dw-orbit {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: clamp(620px, 78svh, 860px);
+}
+.dw-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.dw-lines ellipse { fill: none; }
+.dw-ring-mid { stroke: rgba(131, 215, 234, 0.24); stroke-width: 1; stroke-dasharray: 1; }
+.dw-ring-out { stroke: rgba(131, 215, 234, 0.1); stroke-width: 1; stroke-dasharray: 2 7; }
+.dw-ring-in { stroke: rgba(131, 215, 234, 0.18); stroke-width: 1; stroke-dasharray: 3 6; }
+.dw-lines line {
+  stroke: rgba(131, 215, 234, 0.28);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  transition: stroke 0.25s, stroke-width 0.25s;
+}
+.dw-lines line.is-hot { stroke: var(--steel); stroke-width: 1.5; }
+.dw-lines line.is-on { stroke: var(--sky); stroke-width: 2; }
+
+/* the middle: the car, and the text for what is picked */
+.dw-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: min(36vw, 460px);
+  text-align: center;
+  pointer-events: none;
+}
+.dw-core > * { pointer-events: auto; }
+.dw-car {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.55));
+}
+.dw-panel { max-width: 34ch; margin: 16px auto 0; min-height: 7.5em; }
+.dw-panel h3 {
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+.dw-panel p { margin: 0; color: var(--paper); font-size: 0.95rem; }
+.dw-meta { margin-top: 10px !important; color: var(--muted) !important; font-size: 0.88rem !important; }
+
+.dw-node {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+/* "All members": a pill under the car, lit when the whole team is shown */
+.dw-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 9px 18px 9px 14px;
+  border: 1px solid rgba(131, 215, 234, 0.4);
+  border-radius: 999px;
+  background: rgba(7, 27, 43, 0.85);
+  color: var(--paper);
+  font: 600 0.92rem var(--body);
+  cursor: pointer;
+  transition: border-color 0.25s, background 0.25s, color 0.25s;
+}
+.dw-all em { font-style: normal; font-weight: 400; color: var(--muted); }
+.dw-all:hover { border-color: var(--sky); color: var(--sky); }
+.dw-all[aria-pressed="true"] { background: var(--sky); border-color: var(--sky); color: var(--navy); }
+.dw-all[aria-pressed="true"] em { color: rgba(7, 27, 43, 0.7); }
+.dw-node {
+  position: absolute;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+}
+.dw-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px solid rgba(131, 215, 234, 0.4);
+  background: rgba(7, 27, 43, 0.88);
+  color: var(--paper);
+  box-shadow: 0 0 0 6px rgba(7, 27, 43, 0.6);
+  transition: border-color 0.25s, background 0.25s, color 0.25s, scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s;
+}
+.dw-node:hover .dw-icon { border-color: var(--sky); color: var(--sky); scale: 1.1; }
+.dw-node[aria-pressed="true"] .dw-icon {
+  background: var(--sky);
+  border-color: var(--sky);
+  color: var(--navy);
+  box-shadow: 0 0 0 6px rgba(131, 215, 234, 0.18), 0 0 32px rgba(131, 215, 234, 0.45);
+}
+.dw-label {
+  position: absolute;
+  width: max-content;
+  max-width: 9em;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  line-height: 1.2;
+  color: var(--paper);
+}
+.dw-label em { font-family: var(--body); font-weight: 400; font-style: normal; color: var(--muted); margin-left: 4px; }
+.dw-node[aria-pressed="true"] .dw-label { color: var(--sky); }
+.dw-r .dw-label { left: calc(100% + 16px); text-align: left; }
+.dw-l .dw-label { right: calc(100% + 16px); text-align: right; }
+.dw-t .dw-label { bottom: calc(100% + 12px); text-align: center; max-width: none; }
+.dw-b .dw-label { top: calc(100% + 12px); text-align: center; max-width: none; }
+.dw-node:focus-visible,
+.dw-all:focus-visible { outline: none; }
+.dw-node:focus-visible .dw-icon,
+.dw-all:focus-visible { box-shadow: 0 0 0 3px var(--navy), 0 0 0 5px var(--sky); }
+
+/* the one entrance: the orbit traces round, the spokes reach out, the car drives in, each icon lands */
+@media (prefers-reduced-motion: no-preference) {
+  .js .dw-orbit:not(.is-in) .dw-ring-mid { stroke-dashoffset: 1; }
+  .js .dw-orbit:not(.is-in) .dw-lines line { stroke-dashoffset: 1; }
+  .js .dw-orbit:not(.is-in) .dw-node { opacity: 0; scale: 0.6; }
+  .js .dw-orbit:not(.is-in) .dw-car { opacity: 0; translate: -12% 0; }
+  .js .dw-orbit:not(.is-in) .dw-panel { opacity: 0; }
+  .dw-orbit.is-in .dw-ring-mid { transition: stroke-dashoffset 1.4s cubic-bezier(0.65, 0, 0.35, 1); }
+  .dw-orbit.is-in .dw-lines line {
+    transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(0.6s + var(--i) * 70ms), stroke 0.25s, stroke-width 0.25s;
+  }
+  .dw-orbit.is-in .dw-node {
+    transition: opacity 0.4s ease calc(0.9s + var(--i) * 70ms), scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.9s + var(--i) * 70ms);
+  }
+  .dw-orbit.is-in .dw-car { transition: opacity 0.6s ease 0.2s, translate 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s; }
+  .dw-orbit.is-in .dw-panel { transition: opacity 0.6s ease 0.8s; }
+}
+
+/* tablets: a tighter orbit, smaller icons */
+@media (max-width: 1080px) {
+  .dw-core { width: min(42vw, 400px); }
+  .dw-icon { width: 54px; height: 54px; }
+  .dw-panel p { font-size: 0.9rem; }
+}
+/* phones: the orbit becomes a circle, labels sit under the icons, the description goes below */
+@media (max-width: 760px) {
+  .dw { min-height: 0; padding-bottom: 8px; }
+  .dw-orbit {
+    flex: none;
+    width: min(100% - 2 * var(--sheet-inset-x) + 24px, 440px);
+    min-height: 0;
+    aspect-ratio: 1;
+    margin: 8px auto 34px;
+  }
+  .dw-core { width: 46%; }
+  .dw-car { width: 100%; }
+  .dw-all { margin-top: 8px; padding: 6px 12px 6px 10px; font-size: 0.78rem; gap: 6px; white-space: nowrap; }
+  .dw-icon { width: 44px; height: 44px; box-shadow: 0 0 0 4px rgba(7, 27, 43, 0.7); }
+  .dw-label,
+  .dw-b .dw-label {
+    top: calc(100% + 6px);
+    width: 6.4em;
+    max-width: none;
+    text-align: center;
+    font-size: 0.7rem;
+    line-height: 1.15;
+    padding: 2px 4px;
+    border-radius: 4px;
+    background: rgba(7, 27, 43, 0.78);
+  }
+  .dw-label em { display: none; }
+  .dw-lines line { stroke: rgba(131, 215, 234, 0.2); }
+  .dw-panel { text-align: left; max-width: none; margin: 0; min-height: 0; padding-top: 18px; border-top: 1px solid var(--rule); }
+  .dw-panel h3 { font-size: 1.4rem; }
+}

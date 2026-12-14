@@ -1,0 +1,271 @@
+/* Site header, menu and intro. Imported in order by app/globals.css. */
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--sheet-top);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--sheet-inset-x);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header.is-hidden {
+  transform: translateY(-100%);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 40px;
+  height: 40px;
+}
+
+.brand-name {
+  font-family: var(--display);
+  font-weight: 800;
+  font-variation-settings: "wdth" 112;
+  font-size: 1.02rem;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.brand-name span {
+  color: var(--arc-2);
+}
+
+.menu-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  padding: 0 4px 0 16px;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  font: 500 0.95rem var(--body);
+  cursor: pointer;
+}
+
+.menu-button-icon {
+  position: relative;
+  width: 28px;
+  height: 14px;
+}
+
+.menu-button-icon span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), top 0.35s;
+}
+
+.menu-button-icon span:first-child {
+  top: 2px;
+}
+.menu-button-icon span:last-child {
+  top: 10px;
+}
+.is-open .menu-button-icon span:first-child {
+  top: 6px;
+  transform: rotate(45deg);
+}
+.is-open .menu-button-icon span:last-child {
+  top: 6px;
+  transform: rotate(-45deg);
+}
+
+/* ---------- Menu ---------- */
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  visibility: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  padding: calc(var(--sheet-top) + 24px) calc(var(--sheet-inset-x) + clamp(8px, 3vw, 48px)) 40px;
+  background-color: var(--carbon);
+
+  height: 100svh;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.menu-list {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.menu-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+  max-height: 100%;
+}
+
+.menu-item {
+  border-bottom: 1px solid var(--rule);
+}
+
+.menu-item > a {
+  display: grid;
+  grid-template-columns: minmax(0, auto) 1fr;
+  align-items: baseline;
+  column-gap: 24px;
+  padding: clamp(6px, 1.4vh, 16px) 0;
+  text-decoration: none;
+}
+
+.menu-title {
+  font-family: var(--display);
+  font-weight: 900;
+  /* fits the screen: limited by width and by the height each item gets */
+  font-size: clamp(1.5rem, min(4.8vw, calc((100svh - var(--sheet-top) - 120px) / var(--n, 6) * 0.62)), 5.2rem);
+  line-height: 0.95;
+  font-variation-settings: "wdth" 100;
+  transition: font-variation-settings 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s;
+}
+
+.menu-item > a:hover .menu-title,
+.menu-item > a:focus-visible .menu-title {
+  font-variation-settings: "wdth" 125;
+  color: var(--ice);
+}
+
+.menu-blurb {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.menu-aside {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.menu-foot {
+  margin: 0;
+}
+
+/* the photo for the hovered entry wipes up over the last one */
+.menu-shots {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: #0a2236;
+}
+.menu-shot {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  visibility: hidden;
+  background: var(--navy);
+}
+.menu-shot img {
+  object-fit: cover;
+}
+.menu-shot.is-drawing img {
+  object-fit: contain;
+  padding: 22%;
+}
+.menu-shot.is-prev {
+  visibility: visible;
+  z-index: 1;
+}
+.menu-shot.is-now {
+  visibility: visible;
+  z-index: 2;
+  animation: menu-wipe 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.menu-shot.is-now img {
+  animation: menu-settle 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes menu-wipe {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes menu-settle {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.menu-shot-label {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  padding: 40px 20px 16px;
+  background: linear-gradient(to top, rgba(7, 27, 43, 0.9), transparent);
+  color: var(--paper);
+}
+.menu-shot-label span {
+  font-family: var(--font-num), var(--display);
+  color: var(--sky);
+}
+.menu-thumb {
+  display: none;
+}
+.menu-item > a.is-on .menu-title {
+  color: var(--ice);
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-shot.is-now,
+  .menu-shot.is-now img {
+    animation: none;
+  }
+}
+
+/* ---------- Intro: precharge, then ready to drive ---------- */
+
+.intro {
+  display: none;
+}
+
+.js .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--carbon);
+}
+
+.js.intro-seen .intro {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .intro {
+    display: none;
+  }
+}

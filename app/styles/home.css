@@ -1,0 +1,403 @@
+/* Home: details card + photo deck (Showcase.tsx), partner logos (Marquee.tsx). Imported in order by app/globals.css. */
+
+/* Home: details card left, photo deck right */
+.show-list {
+  display: grid;
+  gap: clamp(72px, 9vw, 128px);
+  padding-block: clamp(72px, 9vw, 128px);
+}
+.show {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(32px, 5vw, 88px);
+  align-items: center;
+}
+.show-flip .show-card {
+  order: 2;
+}
+.show-card {
+  padding: clamp(28px, 3.4vw, 48px);
+  background: #0c2539;
+  border-radius: 6px;
+}
+.show-kicker {
+  margin: 0 0 8px;
+  color: var(--sky);
+  font-weight: 500;
+}
+.show-card h2 {
+  margin: 0 0 28px;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(2.4rem, 4.6vw, 4.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+.show-facts {
+  margin: 0 0 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 24px;
+}
+.show-facts div {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+}
+.show-facts dt {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.show-facts dd {
+  order: -1;
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.show-facts small {
+  font-size: 0.5em;
+  color: var(--sky);
+}
+.show-facts .show-dd-text {
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+  letter-spacing: -0.01em;
+}
+.show-facts-1 {
+  grid-template-columns: 1fr;
+}
+.show-rows {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+}
+.show-rows li {
+  display: grid;
+  grid-template-columns: 3.4rem 1fr;
+  padding: 11px 0;
+  border-top: 1px solid var(--rule);
+  font-weight: 600;
+}
+.show-rows span {
+  grid-row: span 2;
+  color: var(--sky);
+}
+.show-rows em {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* the deck: the top photo is pos 0, the next two peek out behind it (desktop) */
+.show-stack {
+  position: relative;
+  width: calc(100% - 36px);
+  aspect-ratio: 4 / 3;
+  margin: 36px 0 0;
+  touch-action: pan-y;
+}
+.show-photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #0c2539;
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.7);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s;
+}
+.show-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.show-photo[data-pos="0"] {
+  transform: none;
+}
+.show-photo[data-pos="1"] {
+  transform: translate(18px, -18px) scale(0.97);
+  opacity: 0.6;
+}
+.show-photo[data-pos="2"] {
+  transform: translate(36px, -36px) scale(0.94);
+  opacity: 0.3;
+}
+.show-photo[data-pos="3"] {
+  transform: translate(-30%, 4%) rotate(-6deg);
+  opacity: 0;
+}
+/* controls sit on the top photo */
+.show-bars {
+  position: absolute;
+  z-index: 50;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  gap: 6px;
+}
+.show-bars span {
+  flex: 1;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.28);
+  overflow: hidden;
+}
+.show-bars i {
+  display: block;
+  height: 100%;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.show-bars .is-done i {
+  transform: scaleX(1);
+}
+.show-bars .is-on i {
+  animation: show-bar linear forwards;
+}
+@keyframes show-bar {
+  to { transform: scaleX(1); }
+}
+.show-ui {
+  position: absolute;
+  z-index: 50;
+  inset: auto 0 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 48px 16px 14px;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(0deg, rgba(4, 16, 27, 0.85), rgba(4, 16, 27, 0));
+  pointer-events: none;
+}
+.show-cap {
+  margin: 0;
+  display: grid;
+  gap: 2px;
+  color: rgba(232, 238, 240, 0.9);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+.show-cap b {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #fff;
+}
+.show-cap b span {
+  color: rgba(232, 238, 240, 0.55);
+  font-weight: 600;
+}
+.show-ctrl {
+  display: flex;
+  flex: none;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(7, 27, 43, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: auto;
+}
+.show-ctrl button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.show-ctrl button:hover {
+  background: rgba(131, 215, 234, 0.18);
+  color: var(--sky);
+}
+.show-ctrl button:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 1px;
+}
+.show-ctrl svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.show-ctrl svg .fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* partners: one endless row */
+.partners-run {
+  padding-bottom: clamp(72px, 9vw, 128px);
+}
+.partners-run-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.partners-run-head h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(2.2rem, 4.4vw, 4.2rem);
+  letter-spacing: -0.035em;
+}
+.marquee {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 10px;
+  padding-right: 10px; /* so -50% lands exactly on the second copy */
+  width: max-content;
+  animation: marquee 55s linear infinite;
+}
+.marquee ul.is-reverse {
+  animation-direction: reverse;
+  animation-duration: 65s;
+}
+.marquee li {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 168px;
+  height: 92px;
+  border-radius: 6px;
+  background: rgba(232, 238, 240, 0.04);
+  transition: background-color 0.35s;
+}
+.marquee img {
+  width: auto;
+  height: auto;
+  max-width: 58%;
+  max-height: 46%;
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+/* the colour logo is a background, so it only downloads on hover */
+.marquee li::after {
+  content: "";
+  position: absolute;
+  inset: 24% 20%;
+  background: none center / contain no-repeat;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+/* hovering a logo shows it in colour (mouse only); the rows never stop */
+@media (hover: hover) {
+  .marquee li:hover {
+    background: #fff;
+  }
+  .marquee li:hover img {
+    opacity: 0;
+  }
+  .marquee li:hover::after {
+    background-image: var(--colour);
+    opacity: 1;
+  }
+}
+@media (max-width: 900px) {
+  .marquee {
+    gap: 8px;
+  }
+  .marquee ul {
+    gap: 8px;
+    padding-right: 8px;
+  }
+  .marquee li {
+    width: 118px;
+    height: 64px;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee ul {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+  }
+  .marquee li[aria-hidden="true"] {
+    display: none;
+  }
+  .show-photo {
+    transition: none;
+  }
+}
+
+@media (max-width: 900px) {
+  /* phones: the photo sits on top of its card, as one panel */
+  .show-list {
+    gap: 40px;
+  }
+  .show {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .show-flip .show-card {
+    order: 0;
+  }
+  .show-deck {
+    order: -1;
+  }
+  .show-stack {
+    width: 100%;
+    margin: 0;
+    aspect-ratio: 5 / 4;
+  }
+  .show-photo,
+  .show-ui {
+    border-radius: 10px 10px 0 0;
+  }
+  .show-photo {
+    box-shadow: none;
+  }
+  .show-photo[data-pos="1"],
+  .show-photo[data-pos="2"],
+  .show-photo[data-pos="3"] {
+    transform: none;
+    opacity: 0;
+  }
+  .show-card {
+    border-radius: 0 0 10px 10px;
+    padding: 26px 22px 28px;
+    background: linear-gradient(180deg, #0f2c44, #0b2337);
+  }
+  .show-card h2 {
+    margin-bottom: 20px;
+  }
+}
+.show-line {
+  max-width: 40ch;
+  margin: -12px 0 22px;
+  color: rgba(232, 238, 240, 0.84);
+}
+.show-facts + .show-line {
+  margin-top: -6px;
+}

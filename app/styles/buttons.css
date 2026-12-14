@@ -1,0 +1,68 @@
+/* Buttons. Imported in order by app/globals.css. */
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 2px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.btn-solid {
+  background: var(--arc);
+  color: var(--carbon);
+}
+.btn-solid:hover {
+  background: var(--ice);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Partners: the brochure request, as a button with a line under it */
+.brochure {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  margin-top: 4px;
+}
+.brochure p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.brochure-btn {
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px -12px rgba(131, 215, 234, 0.55);
+}
+.brochure-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+@media (max-width: 560px) {
+  .brochure { justify-items: stretch; }
+  .brochure-btn { justify-content: center; }
+}
+
+.btn-line {
+  border: 1px solid var(--rule);
+  color: var(--paper);
+}
+.btn-line:hover {
+  border-color: var(--ice);
+  color: var(--ice);
+}

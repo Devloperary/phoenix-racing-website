@@ -1,0 +1,572 @@
+/* Garage blueprint drawing and the real car with callouts (Blueprint.tsx, CarReveal.tsx). Imported in order by app/globals.css. */
+
+/* ---------- Ashwath, on paper: chassis general arrangement ---------- */
+
+.bp {
+  position: relative;
+  padding: clamp(72px, 10vw, 128px) 0 clamp(56px, 8vw, 96px);
+  color: var(--arc-2);
+}
+.bp-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+  align-items: end;
+  gap: 24px 48px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+.bp-title {
+  margin: 0;
+  color: var(--paper);
+  font-family: var(--display);
+  font-weight: 900;
+  font-variation-settings: "wdth" 125;
+  font-size: clamp(2.8rem, 7vw, 6.2rem);
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+}
+.bp-lede {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+.bp-scroll {
+  padding: 0 var(--sheet-inset-x);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--arc) transparent;
+}
+.bp-sheet {
+  display: block;
+  width: 100%;
+  min-width: 1080px;
+  height: auto;
+  margin: 0 auto;
+  max-width: 1600px;
+  background: rgba(48, 75, 142, 0.28);
+  font-family: var(--body);
+  overflow: visible;
+}
+
+/* line weights stay crisp at any size */
+.bp-sheet line,
+.bp-sheet rect,
+.bp-sheet circle,
+.bp-sheet path {
+  vector-effect: non-scaling-stroke;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+.bp-border {
+  color: rgba(131, 215, 234, 0.55);
+}
+.bp-border .bp-strong {
+  stroke-width: 1.6;
+}
+.bp-zone line {
+  stroke: rgba(131, 215, 234, 0.45);
+}
+.bp-zone text {
+  fill: rgba(131, 215, 234, 0.7);
+  font-size: 40px;
+}
+.bp-cl {
+  color: rgba(131, 215, 234, 0.55);
+}
+.bp-phantom {
+  color: rgba(131, 215, 234, 0.5);
+}
+.bp-phantom circle {
+  stroke-dasharray: 46 12 8 12;
+}
+.bp-chain {
+  stroke-dasharray: 0.04 0.008 0.006 0.008;
+}
+.bp-dim {
+  color: #83d7ea;
+}
+.bp-dimtext {
+  fill: #e8f7fb;
+  font-size: 46px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.bp-viewlabel {
+  fill: #cfeef6;
+  font-size: 42px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+.bp-note {
+  fill: var(--muted);
+  font-size: 36px;
+}
+
+.bp-balloon {
+  color: var(--ice);
+  cursor: pointer;
+  outline: none;
+}
+.bp-balloon text {
+  fill: var(--paper);
+  font-size: 48px;
+  font-weight: 700;
+}
+.bp-balloon .bp-ring {
+  fill: rgba(7, 27, 43, 0.85);
+}
+.bp-balloon .bp-dot {
+  fill: currentColor;
+  stroke: none;
+}
+.bp-balloon.is-hot,
+.bp-balloon:focus-visible {
+  color: #fff;
+}
+.bp-balloon.is-hot .bp-ring,
+.bp-balloon:focus-visible .bp-ring {
+  fill: var(--arc);
+  stroke-width: 2;
+}
+
+.bp-parts {
+  color: rgba(131, 215, 234, 0.7);
+}
+.bp-blockhead {
+  fill: var(--arc-2);
+  font-size: 40px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+.bp-rule {
+  stroke: rgba(131, 215, 234, 0.5);
+}
+.bp-part {
+  cursor: pointer;
+}
+.bp-part .bp-hit {
+  fill: transparent;
+  stroke: none;
+}
+.bp-part circle {
+  stroke: var(--ice);
+}
+.bp-partnum {
+  fill: var(--paper);
+  font-size: 38px;
+  font-weight: 700;
+}
+.bp-partname {
+  fill: var(--paper);
+  font-size: 44px;
+  font-weight: 500;
+}
+.bp-partnote {
+  fill: var(--muted);
+  font-size: 36px;
+}
+.bp-part.is-hot .bp-hit {
+  fill: rgba(70, 136, 189, 0.14);
+}
+.bp-part.is-hot circle {
+  fill: var(--arc);
+}
+
+.bp-block {
+  color: rgba(131, 215, 234, 0.6);
+}
+.bp-boxline {
+  stroke: rgba(131, 215, 234, 0.7);
+  stroke-width: 1.4;
+}
+.bp-gridline {
+  stroke: rgba(131, 215, 234, 0.3);
+}
+.bp-org {
+  fill: var(--paper);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 50px;
+  letter-spacing: 0.04em;
+}
+.bp-name {
+  fill: var(--paper);
+  font-family: var(--display);
+  font-weight: 900;
+  font-variation-settings: "wdth" 125;
+  font-size: 150px;
+  letter-spacing: 0.01em;
+}
+.bp-small {
+  fill: #9fb6be;
+  font-size: 38px;
+}
+.bp-tiny {
+  fill: #7f969e;
+  font-size: 30px;
+}
+.bp-value {
+  fill: var(--paper);
+  font-size: 40px;
+  font-weight: 500;
+}
+.bp-symbol {
+  color: #cfeef6;
+}
+.bp-symbol .bp-chainline {
+  stroke-dasharray: 10 5 2 5;
+  color: rgba(131, 215, 234, 0.6);
+}
+
+/* draw-on: every .ink line is normalised to length 1 */
+.is-drawing .ink {
+  stroke-dasharray: 1 1;
+}
+
+/* readable key data under the drawing */
+.bp-data {
+  display: none;
+  margin: 28px auto 0;
+  padding: 0;
+}
+.bp-data div {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(131, 215, 234, 0.18);
+}
+.bp-data dt {
+  color: var(--muted);
+}
+.bp-data dd {
+  margin: 0;
+  color: var(--paper);
+}
+
+@media (max-width: 900px) {
+  .bp-head {
+    grid-template-columns: 1fr;
+  }
+  .bp-data {
+    display: block;
+  }
+  /* phones: the whole sheet fits the screen width, no sideways scrolling */
+  .bp-sheet {
+    min-width: 0;
+  }
+  .bp-scroll {
+    overflow-x: visible;
+  }
+}
+/* ---------- Then we built it: the real car, with callouts ---------- */
+
+.cr {
+  position: relative;
+  padding: clamp(56px, 8vw, 112px) 0 clamp(72px, 10vw, 128px);
+}
+.cr-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+  align-items: end;
+  gap: 24px 48px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+.cr-title {
+  margin: 0;
+  color: var(--paper);
+  font-family: var(--display);
+  font-weight: 900;
+  font-variation-settings: "wdth" 125;
+  font-size: clamp(2.8rem, 7vw, 6.2rem);
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+}
+.cr-lede {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+/* the figure is 16:9 on wide screens; the 3:2 photo and everything on it move together */
+.cr-figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background: #0a2236;
+}
+.cr-frame {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  translate: -50% 0;
+  /* labels are sized to the photo, not the window, so they keep their places at any screen shape */
+  container-type: inline-size;
+}
+.cr-photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.cr-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cr-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(7, 27, 43, 0.72) 0%, rgba(7, 27, 43, 0) 24%),
+    linear-gradient(0deg, rgba(7, 27, 43, 0.78) 0%, rgba(7, 27, 43, 0) 26%);
+  pointer-events: none;
+}
+.cr-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.cr-lines line {
+  stroke: var(--ice);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1 1;
+}
+
+.cr-callouts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cr-dot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--ice);
+  box-shadow: 0 0 0 4px rgba(131, 215, 234, 0.25), 0 0 18px rgba(131, 215, 234, 0.8);
+}
+.cr-dot b {
+  display: none;
+}
+/* centre-of-gravity mark for the mass callout */
+.cr-dot.is-cog {
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  background: conic-gradient(#fff 0 25%, #071b2b 0 50%, #fff 0 75%, #071b2b 0);
+  border: 1px solid #fff;
+  box-shadow: 0 0 10px rgba(131, 215, 234, 0.6);
+}
+.cr-label {
+  position: absolute;
+  left: var(--x);
+  top: var(--ly);
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  max-width: 23cqw;
+  padding-left: 12px;
+  border-left: 2px solid var(--arc);
+}
+.cr-label.is-up {
+  translate: 0 -100%;
+}
+.cr-label.is-right {
+  translate: -100% 0;
+  padding: 0 12px 0 0;
+  border-left: 0;
+  border-right: 2px solid var(--arc);
+  text-align: right;
+}
+.cr-label.is-up.is-right {
+  translate: -100% -100%;
+}
+.cr-k {
+  color: var(--arc-2);
+  font-size: clamp(0.68rem, 1.05cqw, 0.82rem);
+  font-weight: 500;
+}
+.cr-v {
+  color: var(--paper);
+  font-size: clamp(0.78rem, 1.4cqw, 1.05rem);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.cr-list {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .cr-head {
+    grid-template-columns: 1fr;
+  }
+  .cr-figure {
+    aspect-ratio: 3 / 2;
+  }
+  .cr-frame {
+    top: 0;
+    width: 100%;
+  }
+  .cr-label,
+  .cr-lines {
+    display: none;
+  }
+  .cr-dot {
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0 -11px;
+    display: grid;
+    place-items: center;
+    background: var(--carbon);
+    border: 1.5px solid var(--ice);
+    box-shadow: none;
+  }
+  .cr-dot b,
+  .cr-dot.is-cog b {
+    display: block;
+    color: var(--paper);
+    font-size: 0.72rem;
+  }
+  .cr-dot.is-cog {
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0 -11px;
+    background: var(--carbon);
+    border: 1.5px solid var(--ice);
+    box-shadow: none;
+  }
+  .cr-list {
+    display: block;
+    margin: 20px auto 0;
+    padding: 0 var(--sheet-inset-x);
+    list-style: none;
+    counter-reset: cr;
+  }
+  .cr-list li {
+    counter-increment: cr;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    column-gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(131, 215, 234, 0.18);
+  }
+  .cr-list li::before {
+    content: counter(cr);
+    grid-row: span 2;
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid var(--ice);
+    border-radius: 50%;
+    font-size: 0.72rem;
+    color: var(--paper);
+  }
+}
+
+/* ---------- Blueprint → real car, one pinned scene on desktop ---------- */
+
+.bp-heads {
+  display: grid;
+}
+.bp-heads > .bp-head {
+  grid-area: 1 / 1;
+}
+.bp-head-b,
+.bp-photo,
+.bp-wipe {
+  display: none;
+}
+.bp-box {
+  position: relative;
+}
+
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  /* the car lives inside the pinned scene here, so its own section is not needed */
+  .cr {
+    display: none;
+  }
+}
+/* phones: the Ashwath card below already shows the car, so one photo is enough */
+@media (max-width: 900px) {
+  .cr {
+    display: none;
+  }
+}
+
+.bp.is-pinned {
+  height: 100svh;
+  padding: calc(var(--sheet-top) + 12px) 0 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.is-pinned .bp-heads {
+  margin-bottom: 16px;
+}
+.is-pinned .bp-head {
+  margin-bottom: 0;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+}
+.is-pinned .bp-head-b {
+  display: grid;
+  opacity: 0;
+}
+.is-pinned .bp-title {
+  font-size: clamp(2.2rem, 4.2vw, 4rem);
+  line-height: 0.95;
+}
+.is-pinned .bp-box {
+  width: min(calc(100vw - 2 * var(--sheet-inset-x)), 1600px, calc((100svh - var(--sheet-top) - 150px) * 1.6271));
+  margin: 0 auto;
+}
+.is-pinned .bp-scroll {
+  padding: 0;
+  overflow: visible;
+}
+.is-pinned .bp-sheet {
+  min-width: 0;
+  overflow: hidden; /* the drivetrain close-up zooms inside the sheet, never past its edges */
+}
+.is-pinned .bp-photo {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0a2236;
+}
+/* the 3:2 photo covers the drawing's frame; dots and labels move with it */
+.is-pinned .bp-photo .cr-frame {
+  top: -3.8%;
+  width: 100%;
+}
+.is-pinned .bp-wipe {
+  display: block;
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  left: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ice);
+  box-shadow: 0 0 18px 2px rgba(131, 215, 234, 0.8);
+  opacity: 0;
+  pointer-events: none;
+}
+.is-pinned .bp-data {
+  display: none;
+}

@@ -1,0 +1,71 @@
+/* Fonts, colour tokens, page base. Imported in order by app/globals.css. */
+
+:root {
+  /* brand palette */
+  --navy: #071b2b;
+  --teal: #167d8d;
+  --sky: #83d7ea;
+  --steel: #4688bd;
+  --indigo: #304b8e;
+
+  --carbon: var(--navy);
+  --arc: var(--steel);
+  --arc-2: var(--sky);
+  --ice: var(--sky);
+  --paper: #e8eef0;
+  --muted: #8fa6b6;
+  --rule: rgba(131, 215, 234, 0.32);
+  --sheet-inset-x: clamp(16px, 3vw, 40px);
+  --sheet-top: 76px;
+  --sheet-bottom: clamp(12px, 2.2vw, 28px);
+  --display: var(--font-display), "Archivo", system-ui, sans-serif;
+  --body: var(--font-body), "Space Grotesk", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* phones paint a blue box over anything tapped; the site has its own pressed and focus styles */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+  /* the page still scrolls; the scrollbar just isn't drawn */
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar,
+.menu::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  background: transparent;
+}
+
+body {
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  color: var(--paper);
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.55;
+  background-color: var(--carbon);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 3px;
+}

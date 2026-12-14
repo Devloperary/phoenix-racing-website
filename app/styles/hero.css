@@ -1,0 +1,128 @@
+/* Home video hero (Hero.tsx). Imported in order by app/globals.css. */
+
+/* ---------- Video hero ---------- */
+
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: #061827;
+}
+.hero-bgwrap {
+  position: absolute;
+  inset: -3%;
+  will-change: transform;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6, 24, 39, 0.94) 2%, rgba(6, 24, 39, 0.3) 42%, rgba(6, 24, 39, 0.12) 68%, rgba(6, 24, 39, 0.55) 100%);
+}
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(55% 55% at 16% 82%, rgba(70, 136, 189, 0.2), transparent 70%);
+}
+.hero-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  transition: opacity 0.8s;
+  background: radial-gradient(280px 280px at var(--lx, 60%) var(--ly, 42%), rgba(131, 215, 234, 0.16), transparent 62%);
+}
+.hero.is-live .hero-light {
+  opacity: 1;
+}
+.hero-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #05131f;
+  opacity: 0;
+  pointer-events: none;
+}
+.hero-inner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(54px, 10vh, 120px);
+  z-index: 2;
+  padding-inline: clamp(20px, 5vw, 64px);
+}
+.hero-eyebrow {
+  margin: 0 0 14px;
+  font-size: 0.78rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #83d7ea;
+}
+.hero-head {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.88;
+  font-size: clamp(2.6rem, 8.5vw, 6.6rem);
+  max-width: 13ch;
+  text-shadow: 0 2px 34px rgba(0, 0, 0, 0.5);
+}
+.hero-head b {
+  color: #4688bd;
+}
+.hero-sub {
+  margin: 18px 0 0;
+  max-width: 44ch;
+  color: #c9ccd4;
+  font-size: clamp(0.95rem, 1.4vw, 1.12rem);
+  line-height: 1.6;
+}
+.hero-cta {
+  margin-top: 24px;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-num), "Anton", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.95rem;
+  color: #fff;
+  background: #4688bd;
+  padding: 14px 26px;
+  border-radius: 2px;
+  text-decoration: none;
+}
+.hero-cta:hover {
+  background: #83d7ea;
+}
+.hero-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #8a8f9b;
+  text-decoration: none;
+}
+.hero-scroll span {
+  width: 1px;
+  height: 42px;
+  background: linear-gradient(#4688bd, transparent);
+}

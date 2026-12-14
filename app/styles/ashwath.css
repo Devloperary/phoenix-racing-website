@@ -1,0 +1,244 @@
+/* Ashwath page (AshwathParts.tsx). Imported in order by app/globals.css. */
+
+/* ---------- Ashwath page ---------- */
+
+.ah {
+  position: relative;
+  padding: calc(var(--sheet-top) + clamp(16px, 3vw, 40px)) 0 clamp(56px, 8vw, 104px);
+  overflow: hidden;
+}
+.ah-name {
+  display: flex;
+  justify-content: flex-start;
+  margin: 0 var(--sheet-inset-x) clamp(20px, 3vw, 40px);
+  overflow: hidden;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 16vw;
+  line-height: 0.84;
+  letter-spacing: -0.045em;
+  color: var(--paper);
+}
+.ah-name span {
+  display: inline-block;
+}
+.ah-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: end;
+}
+.ah-lede {
+  max-width: 34ch;
+  margin: 0 0 clamp(28px, 4vw, 48px);
+  color: var(--paper);
+  font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+  line-height: 1.45;
+}
+.ah-stats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--rule);
+}
+.ah-stats li {
+  display: grid;
+  gap: 6px;
+  padding: 18px 12px 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.ah-stats li:nth-child(odd) {
+  border-right: 1px solid var(--rule);
+}
+.ah-stats li:nth-child(even) {
+  padding-left: 20px;
+}
+.ah-stats b {
+  font-family: var(--display);
+  font-weight: 900;
+  font-variation-settings: "wdth" 115;
+  font-size: clamp(2rem, 3.4vw, 3.2rem);
+  line-height: 1;
+  color: var(--paper);
+}
+.ah-stats small {
+  margin-left: 6px;
+  font-family: var(--body);
+  font-size: 0.38em;
+  font-weight: 500;
+  color: var(--sky);
+}
+.ah-stats span {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.ah-photo {
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background: #0a2236;
+}
+.ah-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* the drawing scene sits right after the hero on this page */
+.page-ashwath .bp {
+  padding-top: clamp(40px, 6vw, 80px);
+}
+
+/* systems */
+.systems {
+  padding: clamp(72px, 10vw, 128px) 0;
+}
+.systems-head {
+  margin-bottom: clamp(32px, 5vw, 64px);
+}
+.systems-grid {
+  display: grid;
+  grid-template-columns: minmax(160px, 220px) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 72px);
+  align-items: start;
+}
+.systems-rail {
+  position: sticky;
+  top: calc(var(--sheet-top) + 32px);
+}
+.systems-rail ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid var(--rule);
+}
+.systems-rail a {
+  display: block;
+  margin-left: -1px;
+  padding: 10px 0 10px 16px;
+  border-left: 2px solid transparent;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.3s, border-color 0.3s;
+}
+.systems-rail a:hover {
+  color: var(--paper);
+}
+.systems-rail a.is-active {
+  color: var(--paper);
+  border-left-color: var(--sky);
+}
+.systems-list {
+  display: grid;
+  gap: clamp(72px, 10vw, 140px);
+}
+.sys {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(24px, 3.5vw, 56px);
+  align-items: start;
+  scroll-margin-top: calc(var(--sheet-top) + 24px);
+}
+.sys:nth-child(even) .sys-photo {
+  order: 2;
+}
+.sys-photo {
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #0a2236;
+}
+.sys-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sys-name {
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-weight: 900;
+  font-variation-settings: "wdth" 115;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  line-height: 1;
+  color: var(--paper);
+}
+.sys-lead {
+  margin: 0 0 24px;
+  color: var(--sky);
+  font-size: 1.05rem;
+}
+.sys-facts {
+  margin: 0 0 22px;
+  border-top: 1px solid var(--rule);
+}
+.sys-facts div {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.sys-facts dt {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.sys-facts dd {
+  margin: 0;
+  color: var(--paper);
+  font-weight: 500;
+}
+.sys-text {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.sys-story {
+  margin-top: 24px;
+  padding: 18px 20px;
+  border-left: 2px solid var(--sky);
+  background: rgba(48, 75, 142, 0.22);
+}
+.sys-story h4 {
+  margin: 0 0 8px;
+  color: var(--paper);
+  font-size: 1rem;
+}
+.sys-story p {
+  margin: 0;
+  color: #c3d3de;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .ah-name {
+    font-size: 14.5vw; /* the whole word fits across a phone */
+  }
+  .ah-grid {
+    grid-template-columns: 1fr;
+  }
+  .ah-photo {
+    order: -1;
+  }
+  .systems-grid {
+    grid-template-columns: 1fr;
+  }
+  .systems-rail {
+    display: none;
+  }
+  .sys {
+    grid-template-columns: 1fr;
+  }
+  .sys:nth-child(even) .sys-photo {
+    order: 0;
+  }
+  .sys-facts div {
+    grid-template-columns: 8rem 1fr;
+  }
+}

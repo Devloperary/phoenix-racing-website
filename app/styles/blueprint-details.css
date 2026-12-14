@@ -1,0 +1,24 @@
+/* Blueprint close-ups: drivetrain and TSAC. Imported in order by app/globals.css. */
+
+/* Blueprint: the drivetrain close-up */
+.bp-chainrun {
+  stroke: var(--sky) !important;
+  stroke-width: 2.5 !important;
+  stroke-dasharray: 6.35 6.35;
+  opacity: 0;
+}
+.bp-dlabel {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 22px;
+  fill: var(--paper);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bp-dlabel { display: none; }
+}
+/* the accumulator detail exists only in the pinned desktop close-up */
+.bp-tsac, .bp-tsac-back { display: none; }
+.is-pinned .bp-tsac, .is-pinned .bp-tsac-back { display: inline; }
+.bp-tlabel { font-size: 25px; }
+.bp-tview { fill: #cfeef6; font-size: 28px; font-weight: 500; letter-spacing: 0.12em; opacity: 0; }
