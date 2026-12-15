@@ -138,6 +138,9 @@
   /* fits the screen: limited by width and by the height each item gets */
   font-size: clamp(1.5rem, min(4.8vw, calc((100svh - var(--sheet-top) - 120px) / var(--n, 6) * 0.62)), 5.2rem);
   line-height: 0.95;
+  /* never wrap: hovering widens the letters, and Safari would otherwise break the title onto a second line
+     that spills into the next entry (each entry's height is fixed) */
+  white-space: nowrap;
   font-variation-settings: "wdth" 100;
   transition: font-variation-settings 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s;
 }
