@@ -550,3 +550,67 @@
     grid-template-columns: 7rem 1fr;
   }
 }
+
+/* phones: a group photo cropped to a tall screen loses people, so show it whole above the title */
+@media (max-width: 900px) {
+  .ph--whole {
+    min-height: 0;
+    display: block;
+    padding-top: var(--sheet-top);
+  }
+  .ph--whole .ph-photo {
+    position: relative;
+    inset: auto;
+  }
+  .ph--whole .ph-photo img {
+    height: auto;
+    display: block;
+  }
+  .ph--whole .ph-photo::after {
+    background: linear-gradient(to top, var(--navy) 0%, rgba(7, 27, 43, 0) 38%);
+  }
+  .ph--whole .ph-body {
+    padding-top: 20px;
+  }
+}
+
+/* a faculty advisor with their photo on the left */
+.people li.person-photo {
+  grid-template-columns: 80px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 18px;
+  align-content: center;
+}
+.person-photo img {
+  grid-row: span 2;
+  align-self: center;
+  width: 80px;
+  height: 100px;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border-radius: 8px;
+  background: #0a2236;
+}
+.person-photo .people-name {
+  align-self: end;
+}
+.person-photo .people-role {
+  align-self: start;
+}
+
+/* where past members work */
+.alumni-at {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.alumni-at li {
+  padding: 6px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--paper);
+  font-size: 0.9rem;
+}

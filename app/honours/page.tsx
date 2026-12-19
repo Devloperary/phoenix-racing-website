@@ -16,11 +16,11 @@ export default function HonoursPage() {
       <PageHero
         title="Honours"
         photo={{
-          src: "/images/honours/track-car.webp",
+          src: "/images/events/bic-lights.webp",
           w: 1600,
-          h: 900,
-          alt: "The team's car on a track with the team and a banner behind it",
-          pos: "50% 60%",
+          h: 1066,
+          alt: "The start lights over the grid at Supra SAE India 2026",
+          pos: "50% 30%",
         }}
         lede="Since 2005: Baja in India and the USA, go-kart championships, third at Formula Bharat 2023, and a car at every event since."
       />

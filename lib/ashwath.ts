@@ -117,6 +117,7 @@ export const carGallery: { src: string; w: number; h: number; alt: string }[] = 
   { src: "/images/car/g-rear.webp", w: 1280, h: 853, alt: "Close-up of the rear rockers and coilovers" },
   { src: "/images/car/g-side.webp", w: 1280, h: 853, alt: "Ashwath in side view outside the pits" },
   { src: "/images/car/g-driver.webp", w: 853, h: 1280, alt: "A driver strapped into Ashwath" },
+  { src: "/images/car/g-cockpit.webp", w: 1066, h: 1600, alt: "The driver in Ashwath's cockpit, seen over the main hoop" },
   { src: "/images/car/g-low.webp", w: 1280, h: 853, alt: "Ashwath side-on, low angle, phoenix livery" },
   { src: "/images/car/g-garage.webp", w: 1280, h: 853, alt: "Ashwath in front of the pit garages" },
 ];

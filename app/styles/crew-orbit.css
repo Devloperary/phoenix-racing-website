@@ -14,7 +14,7 @@
   background:
     radial-gradient(ellipse 60% 55% at 50% 55%, rgba(48, 75, 142, 0.38), transparent 70%),
     linear-gradient(180deg, var(--navy) 0%, rgba(7, 27, 43, 0.82) 18%, rgba(7, 27, 43, 0.86) 82%, var(--navy) 100%),
-    url("/images/garage-pit.webp") center 40% / cover no-repeat;
+    url("/images/events/bic-flag.webp") center 45% / cover no-repeat;
 }
 /* a faint drawing-board grain over the photo */
 .dw::before {

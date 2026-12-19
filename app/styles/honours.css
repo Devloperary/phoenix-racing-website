@@ -149,19 +149,23 @@
   color: var(--navy);
 }
 @media (max-width: 900px) {
+  /* phones: the podium as a plain list, place on the left, nothing to swipe */
   .hn-wins {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    margin-inline: calc(-1 * var(--sheet-inset-x));
-    padding: 0 var(--sheet-inset-x) 4px;
-    scrollbar-width: none;
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
-  .hn-wins::-webkit-scrollbar { display: none; }
   .hn-win {
-    flex: 0 0 62%;
-    min-height: 170px;
-    scroll-snap-align: start;
+    grid-template-columns: 4.6rem minmax(0, 1fr);
+    column-gap: 14px;
+    align-content: center;
+    align-items: center;
+    min-height: 0;
+    padding: 14px 16px;
+  }
+  .hn-place {
+    position: static;
+    grid-row: span 2;
+    font-size: 2.3rem;
   }
   .hn-ch {
     grid-template-columns: 1fr;

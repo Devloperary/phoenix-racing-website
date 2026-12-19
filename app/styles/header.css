@@ -23,6 +23,15 @@
   align-items: center;
   gap: 12px;
   text-decoration: none;
+  /* the same dark glass pill as the menu button, so the name reads over bright photos */
+  min-height: 44px;
+  margin-left: -8px;
+  padding: 2px 18px 2px 6px;
+  border: 1px solid rgba(232, 238, 242, 0.22);
+  border-radius: 999px;
+  background: rgba(7, 27, 43, 0.62);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
 .brand img {
@@ -48,9 +57,13 @@
   align-items: center;
   gap: 14px;
   min-height: 44px;
-  padding: 0 4px 0 16px;
-  border: 0;
-  background: none;
+  padding: 0 14px 0 18px;
+  /* a dark glass pill, so the button stays readable over bright photos */
+  border: 1px solid rgba(232, 238, 242, 0.22);
+  border-radius: 999px;
+  background: rgba(7, 27, 43, 0.62);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   color: var(--paper);
   font: 500 0.95rem var(--body);
   cursor: pointer;

@@ -18,17 +18,23 @@ const carPhotos = [
   L("/images/car/hero.webp", "Ashwath on the campus road"),
 ];
 const honourPhotos = [
+  { src: "/images/events/fb-grid.webp", w: 1280, h: 960, alt: "The car on the start line at Formula Bharat 2026" },
+  { src: "/images/events/bic-lights.webp", w: 1600, h: 1066, alt: "The start lights at Supra SAE India 2026" },
+  { src: "/images/events/fb-arch.webp", w: 1280, h: 853, alt: "The team at the Formula Bharat 2026 arch" },
+  { src: "/images/events/burnout.webp", w: 1280, h: 720, alt: "The car at the finish flag" },
   { src: "/images/honours/track-car.webp", w: 1600, h: 900, alt: "The car on track with the team behind it" },
   { src: "/images/honours/track-team.webp", w: 1600, h: 1200, alt: "The team at a karting track" },
   { src: "/images/honours/stall-team.webp", w: 1600, h: 1200, alt: "Team members at an exhibition stall" },
 ];
 const clubPhotos = [
-  L("/images/team-bic.webp", "The team at Buddh International Circuit, 2026"),
+  { src: "/images/events/crew-wide.webp", w: 1600, h: 1066, alt: "The team at Buddh International Circuit, 2026" },
+  { src: "/images/events/bic-flag.webp", w: 1600, h: 1066, alt: "The Phoenix Racing flag under the grandstand" },
   L("/images/gallery/unveil-cover.webp", "Unveiling day at SVNIT"),
   P("/images/gallery/crowd-front.webp", "Students around the car on unveiling day"),
   { src: "/images/honours/team-car.webp", w: 1280, h: 720, alt: "The team with an earlier car" },
 ];
 const crewPhotos = [
+  { src: "/images/events/bic-pitlane.webp", w: 1600, h: 1066, alt: "The crew bringing Ashwath down the pit lane" },
   L("/images/crew-pit.webp", "The crew in the pit lane"),
   L("/images/garage-pit.webp", "Working on the car in the garage"),
   L("/images/gallery/rollout-push.webp", "Pushing the car out for a roll-out"),
@@ -36,6 +42,7 @@ const crewPhotos = [
 ];
 const buildPhotos = [
   L("/images/car/g-garage.webp", "Ashwath in the paddock garage"),
+  { src: "/images/events/pit-work.webp", w: 1600, h: 1066, alt: "Working on Ashwath in the pit box" },
   L("/images/gallery/rollout-paddock.webp", "The car in the paddock area on campus"),
 ];
 

@@ -14,7 +14,7 @@ export default function JoinPage() {
     <main id="main" className="page-inner">
       <PageHero
         title="Join the team"
-        photo={{ src: "/images/crew-pit.webp", w: 1280, h: 853, alt: "Team members with their passes in the pit lane", pos: "50% 40%" }}
+        photo={{ src: "/images/events/bic-pushout.webp", w: 1600, h: 1066, alt: "The team pushing Ashwath out of the pit lane at Supra SAE India 2026", pos: "50% 50%" }}
         lede="Every department takes new members, from high voltage to sponsorship. You don't need racing experience."
         action={mail && <a className="btn btn-solid" href={mail}>Ask about recruitment</a>}
       />

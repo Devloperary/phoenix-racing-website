@@ -30,7 +30,7 @@ export default function PartnersPage() {
     <main id="main" className="page-inner" data-page="partners">
       <PageHero
         title="Partners"
-        photo={{ src: "/images/rear-quarter.webp", w: 1280, h: 853, alt: "Partner decals on Ashwath's main hoop and rear bodywork", pos: "50% 40%" }}
+        photo={{ src: "/images/events/sponsor-panel.webp", w: 1600, h: 1066, alt: "Partner logos on Ashwath's main hoop panel", pos: "50% 45%" }}
         lede="A Formula Student car is paid for in parts, software, machining hours and money. These companies put them behind ours."
         action={mail && <a className="btn btn-solid" href={mail}>Become a partner</a>}
       />

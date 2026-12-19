@@ -13,7 +13,7 @@ export default function NextCarPage() {
     <main id="main" className="page-inner">
       <PageHero
         title={nextCar.name}
-        photo={{ src: "/images/garage-pit.webp", w: 1280, h: 853, alt: "Team members working on the car in the pit garage", pos: "50% 35%" }}
+        photo={{ src: "/images/events/pit-build.webp", w: 1600, h: 1066, alt: "Team members working on the car in the pit garage", pos: "50% 45%" }}
         lede={`The car after Ashwath, being designed for ${nextCar.target}.`}
       />
 

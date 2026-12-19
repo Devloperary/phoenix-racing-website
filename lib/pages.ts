@@ -5,17 +5,41 @@ import { team, teamDepartments } from "./crew";
 export const address = {
   place: "IC Engine Lab, Department of Mechanical Engineering",
   campus: "SVNIT, Ichchhanath, Surat, Gujarat 395007",
-  map: "https://www.google.com/maps/search/?api=1&query=SVNIT+Surat+Mechanical+Engineering+Department",
+  // the pin from the previous website, on the SVNIT campus
+  map: "https://www.google.com/maps/search/?api=1&query=21.1636389,72.7843611",
 };
 
-export const facultyAdvisors: { name: string; title: string }[] = [
-  { name: "Dr. Rohan Rahul Pande", title: "Faculty Chairman, Assistant Professor, Mechanical Engineering" },
-  { name: "Dr. Kamlesh Sorate", title: "Faculty Co-Chairman" },
-  { name: "Dr. Jammala Venkataramanaiah", title: "Faculty Co-Chairman, Assistant Professor, Electrical Engineering" },
+// Photos are the advisors' own from the SVNIT department faculty pages (svnit.ac.in, Dec 2026).
+export const facultyAdvisors: { name: string; title: string; photo: string }[] = [
+  { name: "Dr. Rohan Rahul Pande", title: "Faculty Chairman, Assistant Professor, Mechanical Engineering", photo: "/images/faculty/rohan-pande.webp" },
+  { name: "Dr. Kamlesh Sorate", title: "Faculty Co-Chairman, Assistant Professor, Mechanical Engineering", photo: "/images/faculty/kamlesh-sorate.webp" },
+  { name: "Dr. Jammala Venkataramanaiah", title: "Faculty Co-Chairman, Assistant Professor, Electrical Engineering", photo: "/images/faculty/j-venkataramanaiah.webp" },
 ];
 
 // Companies past members went on to (from the previous website's alumni page).
-export const alumniAt: string[] = ["BPCL", "John Deere", "Micron", "Bajaj Auto", "Sun Petrochemicals"];
+// The 2021 and 2022 graduates; carmakers and automotive first.
+export const alumniAt: string[] = [
+  "Bajaj Auto",
+  "Honda Motorcycle & Scooter India",
+  "TVS Motor Company",
+  "MG Motor India",
+  "JCB India",
+  "John Deere",
+  "ARAI",
+  "Reliance Industries",
+  "BPCL",
+  "HPCL",
+  "Cairn Oil & Gas",
+  "Vedanta",
+  "Grasim Industries",
+  "UPL",
+  "Sun Petrochemicals",
+  "Micron Technology",
+  "Bharat Electronics",
+  "Optum",
+  "Merkle",
+  "Intelliflo",
+];
 
 export const teamFacts: { value: string; label: string }[] = [
   { value: "2005", label: "Year the team was founded" },

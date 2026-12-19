@@ -14,6 +14,11 @@ export const metadata: Metadata = {
 };
 
 const unveiling: [string, string, number, number][] = [
+  ["run-corner", "Ashwath turning in on the campus show run", 1280, 853],
+  ["run-trees", "Ashwath driving under the trees on the campus road", 1280, 853],
+  ["run-low", "Ashwath head-on, low down, on the show run", 853, 1280],
+  ["run-crowd", "Students watching Ashwath go past", 1280, 853],
+  ["run-shade", "Ashwath on the show run in the shade", 1280, 853],
   ["unveil-cover", "Ashwath under its blue cover before the reveal", 1280, 853],
   ["unveil-reveal", "The cover being pulled off the nose", 1280, 853],
   ["rollout-front", "A driver in the car on its first roll-out", 1280, 853],
@@ -29,7 +34,8 @@ export default function CrewPage() {
     <main id="main" className="page-inner">
       <PageHero
         title="The Crew"
-        photo={{ src: "/images/team-bic.webp", w: 1280, h: 853, alt: "The Phoenix Racing Electric team with Ashwath at Buddh International Circuit", pos: "50% 45%" }}
+        whole
+        photo={{ src: "/images/events/crew-wide.webp", w: 1600, h: 1066, alt: "The Phoenix Racing Electric team with Ashwath at Buddh International Circuit", pos: "50% 70%" }}
         lede={`${team.length} students in the 2026–27 team and ${advisory.length} seniors who advise them, from across SVNIT.`}
       />
 
@@ -101,7 +107,8 @@ export default function CrewPage() {
           <h2 className="h-small">Faculty advisors</h2>
           <ul className="people people-1">
             {facultyAdvisors.map((a) => (
-              <li key={a.name}>
+              <li key={a.name} className="person-photo">
+                <Image src={a.photo} alt={a.name} width={160} height={200} sizes="80px" />
                 <span className="people-name">{a.name}</span>
                 <span className="people-role">{a.title}</span>
               </li>
@@ -110,9 +117,12 @@ export default function CrewPage() {
         </div>
         <div>
           <h2 className="h-small">After the team</h2>
-          <p className="plain">
-            Past members have gone on to work at {alumniAt.slice(0, -1).join(", ")} and {alumniAt[alumniAt.length - 1]}.
-          </p>
+          <p className="plain">Past members have gone on to work at:</p>
+          <ul className="alumni-at">
+            {alumniAt.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
         </div>
       </section>
 

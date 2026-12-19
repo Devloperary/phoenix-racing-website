@@ -16,9 +16,11 @@ type HeroProps = {
   photo: Photo;
   lede: React.ReactNode;
   action?: React.ReactNode;
+  /** on phones, show the whole photo above the title instead of cropping it to fill the screen */
+  whole?: boolean;
 };
 
-export function PageHero({ title, photo, lede, action }: HeroProps) {
+export function PageHero({ title, photo, lede, action, whole }: HeroProps) {
   const root = useRef<HTMLElement>(null);
   useGSAP(
     () => {
@@ -34,7 +36,7 @@ export function PageHero({ title, photo, lede, action }: HeroProps) {
   );
 
   return (
-    <header ref={root} className="ph">
+    <header ref={root} className={whole ? "ph ph--whole" : "ph"}>
       <figure className="ph-photo">
         <Image src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} sizes="100vw" priority style={{ objectPosition: photo.pos }} />
       </figure>

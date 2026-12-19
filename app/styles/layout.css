@@ -359,3 +359,50 @@ figcaption {
     grid-template-columns: 1fr;
   }
 }
+
+/* phones: one glass bar across the top instead of two pills side by side */
+@media (max-width: 900px) {
+  .site-header {
+    background: rgba(7, 27, 43, 0.72);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(232, 238, 242, 0.12);
+  }
+  .site-header.is-open {
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-bottom-color: transparent;
+  }
+  .brand,
+  .menu-button {
+    border: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .brand {
+    margin-left: 0;
+    padding: 0;
+  }
+  .menu-button {
+    padding: 0 0 0 16px;
+  }
+  .brand img {
+    width: 34px;
+    height: 34px;
+  }
+  /* menu: rounded photos, and each description kept to one line so the rows match */
+  .menu-thumb {
+    border-radius: 6px;
+  }
+  .menu-item > a {
+    padding: 10px 0;
+  }
+  .menu-blurb {
+    font-size: 0.84rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
