@@ -122,6 +122,43 @@
   color: var(--sky);
   font-size: 0.9rem;
 }
+/* photos from the event, under its result: one wide, or one large beside two small */
+.hn-photos {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 2px;
+}
+.hn-photos figure {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #0a2236;
+}
+.hn-photos img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hn-photos figure:hover img {
+  transform: scale(1.04);
+}
+.hn-photos.n1 {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 640px;
+}
+.hn-photos.n1 figure {
+  aspect-ratio: 16 / 9;
+}
+.hn-photos.n3 {
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  height: clamp(260px, 28vw, 380px);
+}
+.hn-photos.n3 figure:first-child {
+  grid-row: span 2;
+}
 .hn-body ul {
   list-style: none;
   margin: 8px 0 0;
@@ -196,4 +233,40 @@
   }
   .hn-body { grid-column: 1; }
   .hn-badge { grid-row: 1 / 3; grid-column: 2; align-self: start; }
+}
+
+/* phones: the large photo on top, the two small ones side by side under it */
+@media (max-width: 900px) {
+  .hn-photos.n3 {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    height: auto;
+  }
+  .hn-photos.n3 figure {
+    aspect-ratio: 4 / 3;
+  }
+  .hn-photos.n3 figure:first-child {
+    grid-row: auto;
+    grid-column: span 2;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+
+/* phones: the placing badge sits in the card's corner, so the text and photos get the full width */
+@media (max-width: 900px) {
+  .hn-row {
+    position: relative;
+  }
+  .hn-row .hn-body {
+    grid-column: 1 / -1;
+  }
+  .hn-row .hn-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+  }
+  .is-podium .hn-body h4 {
+    padding-right: 60px;
+  }
 }

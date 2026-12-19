@@ -119,7 +119,7 @@ export default function SiteHeader() {
                     {...(i === 0 ? { "data-first": "" } : {})}
                   >
                     <span className="menu-thumb" aria-hidden="true">
-                      <Image src={c.img} alt="" width={160} height={100} sizes="96px" />
+                      <Image src={c.menuImg ?? c.img} alt="" width={160} height={100} sizes="96px" />
                     </span>
                     <span className="menu-title">{c.title}</span>
                     <span className="menu-blurb">{c.blurb}</span>
@@ -135,7 +135,7 @@ export default function SiteHeader() {
                   key={c.id}
                   className={`menu-shot${i === shot.now ? " is-now" : i === shot.prev ? " is-prev" : ""}${c.drawing ? " is-drawing" : ""}`}
                 >
-                  <Image src={c.img} alt="" fill sizes="(max-width: 900px) 0px, 40vw" />
+                  <Image src={c.menuImg ?? c.img} alt="" fill sizes="(max-width: 900px) 0px, 40vw" />
                 </figure>
               ))}
               <p className="menu-shot-label">

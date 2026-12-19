@@ -614,3 +614,28 @@
   color: var(--paper);
   font-size: 0.9rem;
 }
+
+/* a tall hero photo: phones crop it to fill the screen as usual; wider screens show it whole on the right,
+   over a darkened, blurred copy of itself, with the title on the left */
+.ph--portrait .ph-blur {
+  display: none;
+}
+@media (min-width: 901px) {
+  .ph--portrait .ph-blur {
+    display: block;
+    position: absolute;
+    inset: 0;
+    filter: blur(30px) brightness(0.45) saturate(1.1);
+    transform: scale(1.15);
+  }
+  .ph--portrait .ph-photo .ph-main {
+    position: relative;
+    object-fit: contain;
+    object-position: calc(100% - 4vw) 50% !important;
+  }
+  .ph--portrait .ph-photo::after {
+    background:
+      linear-gradient(to right, rgba(7, 27, 43, 0.75) 0%, rgba(7, 27, 43, 0.2) 45%, transparent 70%),
+      linear-gradient(to top, var(--navy) 0%, transparent 28%);
+  }
+}

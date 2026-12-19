@@ -4,6 +4,7 @@
 // first. Each chapter has a header that stays in view while its results pass (beside them on desktop, on top
 // on phones). Placings get a badge. Rows rise in once as they reach the screen.
 import { useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -85,11 +86,29 @@ export default function HonoursTimeline({ results }: { results: Result[] }) {
                     <div className="hn-body">
                       <h4>{r.event}</h4>
                       {r.car && <p className="hn-car">{r.car}</p>}
-                      <ul>
-                        {r.marks.map((m) => (
-                          <li key={m}>{m}</li>
-                        ))}
-                      </ul>
+                      {r.marks.length > 0 && (
+                        <ul>
+                          {r.marks.map((m) => (
+                            <li key={m}>{m}</li>
+                          ))}
+                        </ul>
+                      )}
+                      {r.photos && (
+                        <div className={`hn-photos n${r.photos.length}`}>
+                          {r.photos.map((p, pi) => (
+                            <figure key={p.src}>
+                              <Image
+                                src={p.src}
+                                alt={p.alt}
+                                width={p.w}
+                                height={p.h}
+                                sizes={pi === 0 ? "(max-width: 900px) 92vw, 520px" : "(max-width: 900px) 46vw, 260px"}
+                                style={{ objectPosition: p.pos }}
+                              />
+                            </figure>
+                          ))}
+                        </div>
+                      )}
                     </div>
                     {r.big && <b className="hn-badge">{r.big}</b>}
                   </li>

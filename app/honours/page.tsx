@@ -15,12 +15,13 @@ export default function HonoursPage() {
     <main id="main" className="page-inner">
       <PageHero
         title="Honours"
+        portrait
         photo={{
-          src: "/images/events/bic-lights.webp",
-          w: 1600,
-          h: 1066,
-          alt: "The start lights over the grid at Supra SAE India 2026",
-          pos: "50% 30%",
+          src: "/images/events/supra-nose.webp",
+          w: 1066,
+          h: 1600,
+          alt: "Ashwath, car EV-15, head on with a driver aboard at Supra SAE India 2026",
+          pos: "50% 71%",
         }}
         lede="Since 2005: Baja in India and the USA, go-kart championships, third at Formula Bharat 2023, and a car at every event since."
       />
@@ -44,7 +45,7 @@ export default function HonoursPage() {
           </p>
         </div>
         <div className="wrap photo-pair">
-          {[honoursPhotos[1], honoursPhotos[3]].map((p) => (
+          {[honoursPhotos[2], honoursPhotos[3]].map((p) => (
             <figure key={p.src}>
               <Image
                 src={p.src}

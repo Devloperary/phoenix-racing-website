@@ -18,9 +18,11 @@ type HeroProps = {
   action?: React.ReactNode;
   /** on phones, show the whole photo above the title instead of cropping it to fill the screen */
   whole?: boolean;
+  /** a tall photo: on wide screens it is shown whole on the right, over a blurred copy of itself */
+  portrait?: boolean;
 };
 
-export function PageHero({ title, photo, lede, action, whole }: HeroProps) {
+export function PageHero({ title, photo, lede, action, whole, portrait }: HeroProps) {
   const root = useRef<HTMLElement>(null);
   useGSAP(
     () => {
@@ -36,9 +38,10 @@ export function PageHero({ title, photo, lede, action, whole }: HeroProps) {
   );
 
   return (
-    <header ref={root} className={whole ? "ph ph--whole" : "ph"}>
+    <header ref={root} className={`ph${whole ? " ph--whole" : ""}${portrait ? " ph--portrait" : ""}`}>
       <figure className="ph-photo">
-        <Image src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} sizes="100vw" priority style={{ objectPosition: photo.pos }} />
+        {portrait && <Image className="ph-blur" src={photo.src} alt="" width={photo.w} height={photo.h} sizes="100vw" priority aria-hidden="true" />}
+        <Image className="ph-main" src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} sizes="100vw" priority style={{ objectPosition: photo.pos }} />
       </figure>
       <div className="wrap ph-body">
         <h1 className="ph-title">

@@ -55,7 +55,7 @@ export type Result = {
   car?: string;
   marks: string[];
   big?: string; // the headline placing, set large
-  photo?: { src: string; w: number; h: number; alt: string };
+  photos?: { src: string; w: number; h: number; alt: string; pos?: string }[]; // the first is shown largest
 };
 
 export const results: Result[] = [
@@ -63,18 +63,29 @@ export const results: Result[] = [
     year: "2026",
     event: "Supra SAE India",
     car: "Ashwath, car EV-15",
-    marks: ["Raced at Buddh International Circuit, Greater Noida"],
+    marks: ["Cleared technical inspection"],
+    photos: [
+      { src: "/images/events/supra-side.webp", w: 1600, h: 1066, alt: "Ashwath, car EV-15, side on in front of the pit garages at Supra SAE India 2026", pos: "50% 62%" },
+      { src: "/images/events/supra-front.webp", w: 1600, h: 1066, alt: "Ashwath head on with a driver aboard in the Buddh International Circuit paddock", pos: "50% 55%" },
+      { src: "/images/events/bic-pitlane.webp", w: 1600, h: 1066, alt: "The crew bringing Ashwath down the pit lane", pos: "50% 60%" },
+    ],
   },
   {
     year: "2026",
     event: "Formula Bharat",
     car: "Ashwath",
     marks: ["Cleared technical inspection"],
+    photos: [
+      { src: "/images/events/fb-team-grid.webp", w: 1280, h: 960, alt: "The team with Ashwath on the grid at Formula Bharat 2026", pos: "50% 60%" },
+      { src: "/images/events/fb-car-side.webp", w: 1280, h: 960, alt: "Ashwath side on, on the grid at Formula Bharat 2026", pos: "50% 60%" },
+      { src: "/images/events/fb-gantry.webp", w: 1280, h: 960, alt: "Ashwath with a driver aboard under the start gantry at Formula Bharat 2026", pos: "35% 70%" },
+    ],
   },
   {
     year: "2024",
     event: "Formula Bharat",
     marks: ["Named the most active club of 2024 by Formula Bharat", "Qualified through the EV rulebook quiz, rank E28"],
+    photos: [{ src: "/images/honours/track-team.webp", w: 1600, h: 1200, alt: "The team at Formula Bharat 2024", pos: "50% 55%" }],
   },
   {
     year: "2023",
@@ -89,6 +100,7 @@ export const results: Result[] = [
     car: "Electric go-kart",
     big: "1st",
     marks: ["Overall champions", "1st in endurance and in fuel economy", "Best driver award"],
+    photos: [{ src: "/images/garage/egkdc-2020.webp", w: 1600, h: 616, alt: "The 2020 electric go-kart in the paddock" }],
   },
   {
     year: "2019",

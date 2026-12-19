@@ -1,14 +1,15 @@
 // All site content lives here. Verify every technical value with the department leads before launch.
 
-// img: the photo the menu shows while this entry is hovered or focused.
-export type Chapter = { id: string; title: string; blurb: string; href: string; img: string; drawing?: boolean };
+// img: the photo the menu shows while this entry is hovered or focused, also used by the "Next page" panel.
+// menuImg: a different photo for the menu only, when set.
+export type Chapter = { id: string; title: string; blurb: string; href: string; img: string; menuImg?: string; drawing?: boolean };
 
 // Menu entries, one per page.
 export const chapters: Chapter[] = [
   { id: "home", title: "Home", blurb: "", href: "/", img: "/brand/phoenix-logo.png", drawing: true },
   { id: "garage", title: "The Garage", blurb: "Ashwath and every car before it", href: "/garage", img: "/images/car/g-pit.webp" },
-  { id: "crew", title: "The Crew", blurb: "The people and the departments", href: "/crew", img: "/images/events/crew-wide.webp" },
-  { id: "honours", title: "Honours", blurb: "Results and events", href: "/honours", img: "/images/events/bic-lights.webp" },
+  { id: "crew", title: "The Crew", blurb: "The people and the departments", href: "/crew", img: "/images/events/crew-wide.webp", menuImg: "/images/events/crew-pitbox.webp" },
+  { id: "honours", title: "Honours", blurb: "Results and events", href: "/honours", img: "/images/events/fb-team-grid.webp", menuImg: "/images/events/supra-nose.webp" },
   { id: "partners", title: "Partners", blurb: "The companies behind the cars", href: "/partners", img: "/images/events/sponsor-panel.webp" },
   { id: "next-car", title: "Next car", blurb: "DLC03, for Formula Bharat 2028", href: "/next-car", img: "/images/events/pit-build.webp" },
   { id: "contact", title: "Contact", blurb: "Write to the team", href: "/contact", img: "/images/paddock-side.webp" },
