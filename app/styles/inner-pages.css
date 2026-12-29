@@ -124,7 +124,9 @@
 .ph-line {
   display: inline-block;
   overflow: hidden;
-  padding-bottom: 0.06em;
+  /* room for the tails of g, p and y, without moving the next line */
+  padding-bottom: 0.22em;
+  margin-bottom: -0.16em;
   margin-right: 0.22em;
   vertical-align: top;
 }

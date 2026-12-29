@@ -3,7 +3,7 @@ import Marquee from "@/components/Marquee";
 import CountUp from "@/components/CountUp";
 import { advisory, team, teamDepartments } from "@/lib/crew";
 import { heroStats } from "@/lib/ashwath";
-import { facultyAdvisors, nextCar, partners2024, partnersEarlier, results, teamFacts } from "@/lib/pages";
+import { facultyAdvisors, nextCar, partners2024, partnersEarlier, podiums, teamFacts } from "@/lib/pages";
 
 // Home page under the hero: one card of details per part of the site, with its photos dealt beside it.
 
@@ -89,7 +89,7 @@ export default function Sections() {
           </dl>
           <div className="more-row">
             <a className="more" href="/ashwath">Meet Ashwath</a>
-            <a className="more" href="/garage">Every car</a>
+            <a className="more" href="/garage">All our cars</a>
           </div>
         </Showcase>
 
@@ -117,7 +117,7 @@ export default function Sections() {
           <p className="show-kicker">Honours</p>
           <h2 id="hm-hon">On the podium</h2>
           <ul className="show-rows">
-            {results.slice(0, 5).map((r) => (
+            {podiums.slice(0, 5).map((r) => (
               <li key={r.year + r.event}>
                 <span>{r.year}</span>
                 {r.event}

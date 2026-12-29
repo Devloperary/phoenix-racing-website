@@ -71,6 +71,12 @@ const PAN: [number, number] = [0.34, -0.02];
 // The tour: left alone for this long, the page scrolls itself to the next stop, stays long enough to read it, and goes on.
 const IDLE = 2;
 const RIDE = 1.6; // seconds from one stop to the next
+/** the scenes that fill the screen now: a page can hold more than one, and they share the `in-3d` class */
+const full = new Set<HTMLElement>();
+const fills = (scene: HTMLElement, yes: boolean) => {
+  full[yes ? "add" : "delete"](scene);
+  document.documentElement.classList.toggle("in-3d", full.size > 0);
+};
 const reading = (text: string) => clamp(0.8 + text.trim().split(/\s+/).length * 0.13, 2, 5);
 /** the same turn, the short way round */
 const short = (a: number) => ((((a + Math.PI) % TAU) + TAU) % TAU) - Math.PI;
@@ -306,8 +312,9 @@ export function mountStage(root: HTMLElement, def: SceneDef, on: { progress(v: n
     ride = null;
     if (wait < Infinity) wait = IDLE;
   };
+  const html = document.documentElement.classList;
   const tour = (dt: number) => {
-    if (hand || document.documentElement.classList.contains("tour-off")) return hold();
+    if (hand || html.contains("tour-off") || html.contains("menu-open")) return hold();
     if (ride) {
       ride.t = Math.min(1, ride.t + dt / RIDE);
       scrollTo(0, mix(ride.from, ride.to, ramp(0, 1, ride.t)));
@@ -536,7 +543,7 @@ export function mountStage(root: HTMLElement, def: SceneDef, on: { progress(v: n
   });
   const rest = () => {
     const box = root.getBoundingClientRect();
-    document.documentElement.classList.toggle("in-3d", box.top <= 0 && box.bottom >= innerHeight);
+    fills(root, box.top <= 0 && box.bottom >= innerHeight);
   };
   const watchFar = new IntersectionObserver(
     ([e]) => {
@@ -597,7 +604,7 @@ export function mountStage(root: HTMLElement, def: SceneDef, on: { progress(v: n
 
   return () => {
     stop.abort();
-    document.documentElement.classList.remove("in-3d");
+    fills(root, false);
     watchSize.disconnect();
     watchView.disconnect();
     watchFar.disconnect();

@@ -54,6 +54,23 @@
 .loader-crest img:last-child {
   clip-path: inset(calc((1 - var(--v)) * 100%) 0 0 0);
 }
+/* on slow connections: the way in without the 3D (PageLoader.tsx says when) */
+.loader-go {
+  position: absolute;
+  top: calc(50% + clamp(130px, 17vmin, 190px) / 2 + 28px);
+  background: rgba(7, 27, 43, 0.7);
+  font: 500 1rem var(--body);
+  cursor: pointer;
+  animation: loader-go 0.5s both;
+}
+.loader-go[hidden] {
+  display: none;
+}
+@keyframes loader-go {
+  from {
+    opacity: 0;
+  }
+}
 /* the same counter as the front page's opening */
 .loader-label,
 .loader-count {

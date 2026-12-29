@@ -23,7 +23,7 @@ export default function HonoursPage() {
           alt: "Ashwath, car EV-15, head on with a driver aboard at Supra SAE India 2026",
           pos: "50% 71%",
         }}
-        lede="Since 2005: Baja in India and the USA, go-kart championships, third at Formula Bharat 2023, and a car at every event since."
+        lede="Since 2005: Baja in India and the USA, go-kart championships, third at Formula Bharat 2023, then two electric cars on the road: Tadit and Ashwath."
       />
 
       <section className="sec" aria-labelledby="res-title">

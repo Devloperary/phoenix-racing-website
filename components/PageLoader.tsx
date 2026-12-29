@@ -11,6 +11,8 @@ const MAX = 6000;
 const MAX_3D = 15000;
 /** once the first 3D scene is ready, how much longer the ones below it may take */
 const MAX_REST = 5000;
+/** when a visitor is offered the page as it is: the scenes go on loading behind their pictures */
+const OFFER = 5000;
 
 export default function PageLoader() {
   const root = useRef<HTMLDivElement>(null);
@@ -25,6 +27,9 @@ export default function PageLoader() {
     const scenes = [...document.querySelectorAll<HTMLElement>("[data-loading]")];
     const label = el.querySelector<HTMLElement>(".loader-label")!;
     const count = el.querySelector<HTMLElement>(".loader-count")!;
+    const go = el.querySelector<HTMLButtonElement>(".loader-go")!;
+    let asked = false;
+    go.onclick = () => (asked = true);
     if (scenes.length) label.textContent = scenes[0].dataset.loading!;
     let fonts = 0;
     document.fonts.ready.then(() => (fonts = 1));
@@ -45,8 +50,9 @@ export default function PageLoader() {
         if (each[0] === 1) first ||= t;
         got = 0.2 * got + 0.8 * (each.reduce((a, b) => a + b) / each.length);
         late = t > MAX_3D || (first > 0 && t > first + MAX_REST);
+        go.hidden = now < OFFER; // since the visitor opened the page
       }
-      const goal = late ? 1 : got;
+      const goal = late || asked ? 1 : got;
       shown = Math.min(goal, shown + Math.max(0.6, (goal - shown) * 7) * dt);
       el.style.setProperty("--v", shown.toFixed(3));
       count.textContent = String(Math.floor(shown * 100)).padStart(3, "0");
@@ -89,15 +95,22 @@ export default function PageLoader() {
   }, [path]);
 
   return (
-    <div ref={root} className="loader" aria-hidden="true">
-      <div className="loader-crest">
+    <div ref={root} className="loader">
+      <div className="loader-crest" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/brand/phoenix-logo-220.webp" alt="" width={220} height={220} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/brand/phoenix-logo-220.webp" alt="" width={220} height={220} />
       </div>
-      <p className="loader-label">Loading</p>
-      <p className="loader-count">000</p>
+      <p className="loader-label" aria-hidden="true">
+        Loading
+      </p>
+      <p className="loader-count" aria-hidden="true">
+        000
+      </p>
+      <button type="button" className="btn btn-line loader-go" hidden>
+        Continue without waiting
+      </button>
     </div>
   );
 }

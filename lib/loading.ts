@@ -18,7 +18,10 @@ export function whenLoaded(run: () => void) {
 // so touch, wheel and scroll keys are blocked too until unlock().
 const block = (e: Event) => e.preventDefault();
 const KEYS = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "]);
-const blockKeys = (e: KeyboardEvent) => KEYS.has(e.key) && e.preventDefault();
+const blockKeys = (e: KeyboardEvent) => {
+  if (e.key === " " && e.target instanceof HTMLButtonElement) return; // Space presses a button that has focus
+  if (KEYS.has(e.key)) e.preventDefault();
+};
 export function lock() {
   document.documentElement.style.overflow = "hidden";
   document.body.style.overflow = "hidden";

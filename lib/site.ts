@@ -7,11 +7,12 @@ export type Chapter = { id: string; title: string; blurb: string; href: string; 
 // Menu entries, one per page.
 export const chapters: Chapter[] = [
   { id: "home", title: "Home", blurb: "", href: "/", img: "/brand/phoenix-logo.png", drawing: true },
-  { id: "garage", title: "The Garage", blurb: "Ashwath and every car before it", href: "/garage", img: "/images/car/g-pit.webp" },
+  { id: "garage", title: "The Garage", blurb: "Ashwath and the cars before it", href: "/garage", img: "/images/car/g-pit.webp" },
   { id: "crew", title: "The Crew", blurb: "The people and the departments", href: "/crew", img: "/images/events/crew-wide.webp", menuImg: "/images/events/crew-pitbox.webp" },
   { id: "honours", title: "Honours", blurb: "Results and events", href: "/honours", img: "/images/events/fb-team-grid.webp", menuImg: "/images/events/supra-nose.webp" },
   { id: "partners", title: "Partners", blurb: "The companies behind the cars", href: "/partners", img: "/images/events/sponsor-panel.webp" },
   { id: "next-car", title: "Next car", blurb: "DLC03, for Formula Bharat 2028", href: "/next-car", img: "/images/events/pit-build.webp" },
+  { id: "join", title: "Join", blurb: "How recruitment works", href: "/join", img: "/images/events/bic-pushout.webp" },
   { id: "contact", title: "Contact", blurb: "Write to the team", href: "/contact", img: "/images/paddock-side.webp" },
 ];
 

@@ -1,4 +1,4 @@
-// The Garage (/garage): every car the team has built, newest first.
+// The Garage (/garage): the cars the team has photos of, newest first. Honours names a few older ones.
 // Earlier cars come from the team's previous website (phoenix-racing-zeta.vercel.app/cars); verify before launch.
 
 export type EarlierCar = {
@@ -16,7 +16,7 @@ export type EarlierCar = {
 
 export const tadit = {
   name: "Tadit",
-  year: "2025",
+  year: "2024–25",
   kind: "Electric Formula Student car",
   number: "E25",
   img: "/images/garage/tadit.webp",
@@ -37,7 +37,7 @@ export const tadit = {
     { k: "0 to 60 km/h", v: "3 s" },
     { k: "Top speed", v: "75 km/h" },
   ],
-  text: "The car before Ashwath: twin AGNI motors, a battery pack built in-house, a hydraulic braking system and double-wishbone pushrod suspension on 13-inch MRF slicks.",
+  text: "Our first electric car on the road, and the car before Ashwath: twin AGNI motors, a battery pack built in-house, a hydraulic braking system and double-wishbone pushrod suspension on 13-inch MRF slicks.",
 };
 
 export const earlierCars: EarlierCar[] = [
@@ -112,6 +112,6 @@ export const earlierCars: EarlierCar[] = [
     img: "/images/garage/anshumat.webp",
     w: 1600,
     h: 1200,
-    alt: "Anshumat, the team's first all-terrain buggy, numbered 58",
+    alt: "Anshumat, an all-terrain buggy numbered 58",
   },
 ];

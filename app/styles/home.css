@@ -76,7 +76,7 @@
 }
 .show-rows li {
   display: grid;
-  grid-template-columns: 3.4rem 1fr;
+  grid-template-columns: 4.4rem 1fr;
   padding: 11px 0;
   border-top: 1px solid var(--rule);
   font-weight: 600;

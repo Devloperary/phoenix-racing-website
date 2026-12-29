@@ -41,7 +41,7 @@
 .s3d-loading {
   position: absolute;
   right: var(--sheet-inset-x);
-  bottom: max(20px, env(safe-area-inset-bottom));
+  top: calc(var(--sheet-top) + 12px);
   margin: 0;
   color: var(--muted);
   font-size: 0.88rem;
@@ -394,10 +394,6 @@ html.in-3d .site-header * {
     inset: 46% 0 0;
     width: auto;
     background: linear-gradient(transparent, rgba(3, 12, 20, 0.9) 55%);
-  }
-  .s3d-loading {
-    top: calc(var(--sheet-top) + 12px);
-    bottom: auto;
   }
   .s3d-t h3 {
     font-size: 2.05rem;

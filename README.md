@@ -44,5 +44,5 @@ and are listed in `.gitignore`.
 
 ## Going live
 
-Set `SITE_URL` to the site's address (for example `https://phoenixracing.in`) in the hosting settings,
-so the sitemap and link previews use it. See `lib/url.ts`.
+The sitemap and link previews use the site's address on Vercel by themselves. When you host it elsewhere, set `SITE_URL`
+(for example `https://phoenixracing.in`) in the hosting settings. See `lib/url.ts`.

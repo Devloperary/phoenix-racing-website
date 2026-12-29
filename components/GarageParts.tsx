@@ -10,13 +10,13 @@ function Opening() {
     <div className="go">
       <header>
         <h1 id="garage-3d-t">The Garage</h1>
-        <p>Ashwath, and every car before it.</p>
+        <p>Ashwath, and the cars before it.</p>
       </header>
       <div className="go-car">
         <div>
           <p className="go-tag">Current car</p>
           <h2>Ashwath</h2>
-          <p className="go-kind">Electric Formula Student car, EV-15 at Supra SAE India 2026</p>
+          <p className="go-kind">Electric Formula Student car, built in 2025–26. EV-15 at Supra SAE India 2026.</p>
         </div>
         <a href="/ashwath" className="btn-go">
           <span>Explore Ashwath</span>

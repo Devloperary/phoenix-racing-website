@@ -37,7 +37,7 @@ export function AshwathOpening() {
       </h1>
       <div className="ah-foot">
         <div className="ah-copy fx">
-          <p className="ah-lede">Our electric single-seater, designed and built by students at SVNIT Surat.</p>
+          <p className="ah-lede">Our electric single-seater, designed and built by students at SVNIT Surat in 2025–26.</p>
           <p className="ah-hint">Scroll to walk around it. Drag to turn it.</p>
           <nav className="ah-jumps" aria-label="On this page">
             {JUMPS.map(([href, label]) => (

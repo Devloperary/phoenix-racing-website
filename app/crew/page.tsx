@@ -48,9 +48,13 @@ export default function CrewPage() {
           {teamFacts.map((f) => (
             <div key={f.label}>
               <dt>{f.label}</dt>
-              <dd>
-                <CountUp value={Number(f.value)} />
-              </dd>
+              {/^\d+$/.test(f.value) ? (
+                <dd>
+                  <CountUp value={Number(f.value)} />
+                </dd>
+              ) : (
+                <dd className="is-long">{f.value}</dd>
+              )}
             </div>
           ))}
         </dl>

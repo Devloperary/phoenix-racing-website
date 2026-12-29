@@ -45,7 +45,7 @@ export const teamFacts: { value: string; label: string }[] = [
   { value: "2005", label: "Year the team was founded" },
   { value: String(teamDepartments), label: "Departments" },
   { value: String(team.length), label: "Students in the 2026–27 team" },
-  { value: "2022", label: "First electric Formula Student car" },
+  { value: "2024–25", label: "Tadit, our first electric car on the road" },
 ];
 
 // Honours, newest first. `marks` are the lines that matter most for that event.
@@ -90,7 +90,7 @@ export const results: Result[] = [
   {
     year: "2023",
     event: "Formula Bharat",
-    car: "Our first electric formula car",
+    car: "FBEV, electric formula car",
     big: "3rd",
     marks: ["3rd overall", "1st in the concept, goals and management report", "3rd in the business presentation"],
   },
@@ -179,10 +179,13 @@ export const results: Result[] = [
   },
 ];
 
+/** The top-three finishes, newest first. */
+export const podiums = results.filter((r) => /^(1st|2nd|3rd)$/.test(r.big ?? ""));
+
 // Where the cars have been shown off the track.
 export const appearances: { date: string; title: string; text: string }[] = [
   { date: "Mar 2024", title: "Mindbend 2024, SVNIT", text: "A show run on campus at the institute's technical festival." },
-  { date: "Mar 2024", title: "RIAC Startup Expo", text: "Tadit on display as our first electric Formula Student car." },
+  { date: "Mar 2024", title: "RIAC Startup Expo", text: "Our electric Formula Student work on display." },
   { date: "Jan 2024", title: "Kari Motor Speedway, Coimbatore", text: "The team and the car at the Coimbatore circuit." },
   { date: "Jan 2023", title: "Research and Innovation Day, SVNIT", text: "The car and our work shown to the institute." },
   { date: "Dec 2022", title: "ISRO Space Show", text: "The car on show to visitors at the space show." },

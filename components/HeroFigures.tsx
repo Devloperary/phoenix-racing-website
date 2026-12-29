@@ -3,15 +3,14 @@
 import CountUp from "@/components/CountUp";
 import { team } from "@/lib/crew";
 import { earlierCars } from "@/lib/garage";
-import { results } from "@/lib/pages";
+import { podiums } from "@/lib/pages";
 
 const FOUNDED = 2005;
-const podiums = results.filter((r) => ["1st", "2nd", "3rd"].includes(r.big ?? "")).length;
 
 const figures = [
   { value: new Date().getFullYear() - FOUNDED, label: `Years of racing, since ${FOUNDED}` },
   { value: earlierCars.length + 2, label: "Cars in our garage" }, // the earlier cars, Tadit and Ashwath
-  { value: podiums, label: "Podium finishes" },
+  { value: podiums.length, label: "Podium finishes" },
   { value: team.length, label: "Students in the 2026–27 team" },
 ];
 

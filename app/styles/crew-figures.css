@@ -41,6 +41,12 @@
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
 }
+/* a season such as 2024–25: smaller, on one line, in a line as tall as the others */
+.crew-figs dd.is-long {
+  font-size: clamp(1.65rem, 3.7vw, 3.4rem);
+  line-height: clamp(2.6rem, 5vw, 4.4rem);
+  white-space: nowrap;
+}
 .crew-figs dt { color: var(--muted); font-size: 0.95rem; max-width: 22ch; }
 @media (max-width: 900px) {
   .crew-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }

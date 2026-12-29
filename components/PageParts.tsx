@@ -32,7 +32,7 @@ export function PageHero({ title, photo, lede, action, whole, portrait }: HeroPr
       const tl = gsap
         .timeline({ paused: true, defaults: { ease: "power3.out" } })
         .from(q(".ph-photo img"), { scale: 1.08, duration: 1.8, ease: "power2.out" }, 0)
-        .from(q(".ph-title span"), { yPercent: 105, duration: 1.1, stagger: 0.08, ease: "expo.out" }, 0.15)
+        .from(q(".ph-title span"), { yPercent: 126, duration: 1.1, stagger: 0.08, ease: "expo.out" }, 0.15)
         .from(q(".ph-foot"), { opacity: 0, y: 16, duration: 0.7 }, 0.55);
       return whenLoaded(() => tl.play());
     },

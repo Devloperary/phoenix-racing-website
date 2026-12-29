@@ -57,6 +57,7 @@ export default function SiteHeader() {
   useEffect(() => {
     const t = tl.current;
     if (!t) return;
+    document.documentElement.classList.toggle("menu-open", open); // the 3D tour waits (story3d/stage.ts)
     if (open) {
       document.body.style.overflow = "hidden";
       t.timeScale(1).play();
