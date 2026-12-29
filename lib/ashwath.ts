@@ -16,12 +16,15 @@ export type System = {
   alt: string;
   facts: { k: string; v: string }[];
   text: string;
+  /** link to the matching stop of the 3D scene */
+  in3D?: string;
   story?: { title: string; text: string };
 };
 
 export const systems: System[] = [
   {
     id: "powertrain",
+    in3D: "#car-3d-4",
     name: "Powertrain",
     lead: "Two motors, one chain, no gearbox.",
     img: "/images/story/drive.webp",
@@ -37,10 +40,11 @@ export const systems: System[] = [
   },
   {
     id: "battery",
+    in3D: "#tsac-3d-1",
     name: "Battery and high voltage",
     lead: "The pack, and everything that keeps it safe.",
-    img: "/images/rear-sponsors.webp",
-    alt: "The rear firewall of Ashwath with the high-voltage disconnect and partner decals",
+    img: "/images/car/battery-3d.webp",
+    alt: "3D view of Ashwath's battery pack with its orange high-voltage connector",
     facts: [
       { k: "Cells", v: "Molicel P45B lithium-ion" },
       { k: "Battery management", v: "Orion BMS 2" },
@@ -51,6 +55,7 @@ export const systems: System[] = [
   },
   {
     id: "chassis",
+    in3D: "#car-3d-3",
     name: "Chassis",
     lead: "Steel tubes that carry every load and protect the driver.",
     img: "/images/story/frame.webp",
@@ -65,6 +70,7 @@ export const systems: System[] = [
   },
   {
     id: "suspension",
+    in3D: "#car-3d-2",
     name: "Suspension and steering",
     lead: "Where the grip comes from.",
     img: "/images/car/suspension.webp",
@@ -96,6 +102,7 @@ export const systems: System[] = [
   },
   {
     id: "safety",
+    in3D: "#car-3d-5",
     name: "Safety and electronics",
     lead: "Open any switch in the loop and the high voltage goes away.",
     img: "/images/car/safety.webp",

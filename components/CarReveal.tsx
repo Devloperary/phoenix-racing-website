@@ -1,9 +1,6 @@
 "use client";
 
-// The real car with its callouts.
-// Desktop: it takes the place of the chassis drawing inside the pinned Blueprint scene (see Blueprint.tsx).
-// Desktop with reduced motion: this standalone section, after the drawing. Phones leave it out, since the
-// Ashwath card further down already shows the car.
+// The real car with its callouts, after the CAD drawings on the Ashwath page.
 import Image from "next/image";
 import { useRef } from "react";
 import gsap from "gsap";
@@ -14,7 +11,7 @@ import { carCallouts } from "@/lib/site";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /** The 3:2 photo with dots, lines and labels; everything is placed in % of the photo. */
-export function CarPhoto() {
+function CarPhoto() {
   return (
     <div className="cr-frame">
       <div className="cr-photo">
@@ -29,7 +26,7 @@ export function CarPhoto() {
       <div className="cr-scrim" />
       <svg className="cr-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         {carCallouts.map((c) => (
-          <line key={c.label} pathLength={1} x1={c.x} y1={c.y} x2={c.x} y2={c.ly} />
+          <line key={c.label} x1={c.x} y1={c.y} x2={c.x} y2={c.ly} />
         ))}
       </svg>
       <ol className="cr-callouts">

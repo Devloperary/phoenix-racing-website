@@ -4,6 +4,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ScrollReveal from "@/components/ScrollReveal";
 import Ambient from "@/components/Ambient";
+import PageLoader from "@/components/PageLoader";
 import { siteUrl } from "@/lib/url";
 import "./globals.css";
 
@@ -39,10 +40,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${archivo.variable} ${grotesk.variable} ${anton.variable}`} suppressHydrationWarning>
       <head>
-        {/* Marks JS as available before paint so the intro animation never flashes its end state. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');try{if(location.pathname!=='/')document.documentElement.classList.add('intro-seen')}catch(e){}" }} />
+        {/* Marks JS as available before paint, so the front page's opening and the other pages' loading screen never flash. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');document.documentElement.classList.add(location.pathname==='/'?'is-loaded':'intro-seen')" }} />
       </head>
       <body>
+        <PageLoader />
         <Ambient />
         <a className="skip" href="#main">
           Skip to content

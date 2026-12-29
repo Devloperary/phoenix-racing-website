@@ -22,8 +22,10 @@ npm run lint         # check the code for mistakes
 | Team email, Instagram, LinkedIn | `lib/site.ts` → `contact` |
 | Honours, faculty advisors, partners, page text | `lib/pages.ts` |
 | Ashwath page (systems, specs) | `lib/ashwath.ts` |
+| 3D car and battery pack (Ashwath page), turning car (Garage) | words: `lib/story3d.ts`; scenes: `components/story3d/`; models: `public/models/` |
 | Garage: earlier cars, Tadit | `lib/garage.ts` |
-| Blueprint drawings (from CAD) | `lib/drivetrain.ts`, `lib/tsac.ts`, `public/blueprint/` |
+| Loading screens | front page: `components/Preloader.tsx`; other pages: `components/PageLoader.tsx`, `lib/loading.ts` |
+| CAD drawings on the Ashwath page | `lib/drivetrain.ts`, `lib/tsac.ts`, `public/blueprint/` |
 | Pages | `app/<page>/page.tsx` |
 | Building blocks of the pages | `components/` |
 | Styles | `app/styles/` — one file per part of the site, loaded in order by `app/globals.css` |

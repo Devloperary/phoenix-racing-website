@@ -9,6 +9,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { lock, unlock } from "@/lib/loading";
 
 gsap.registerPlugin(useGSAP);
 
@@ -16,26 +17,6 @@ declare global {
   interface Window {
     __introDone?: boolean;
   }
-}
-
-// While the opener plays the page must not move: overflow alone doesn't stop touch scrolling on phones,
-// so touch, wheel and scroll keys are blocked too until finish().
-const block = (e: Event) => e.preventDefault();
-const KEYS = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "]);
-const blockKeys = (e: KeyboardEvent) => KEYS.has(e.key) && e.preventDefault();
-function lock() {
-  document.documentElement.style.overflow = "hidden";
-  document.body.style.overflow = "hidden";
-  window.addEventListener("touchmove", block, { passive: false });
-  window.addEventListener("wheel", block, { passive: false });
-  window.addEventListener("keydown", blockKeys);
-}
-function unlock() {
-  document.documentElement.style.overflow = "";
-  document.body.style.overflow = "";
-  window.removeEventListener("touchmove", block);
-  window.removeEventListener("wheel", block);
-  window.removeEventListener("keydown", blockKeys);
 }
 
 function finish() {

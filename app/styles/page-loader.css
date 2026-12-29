@@ -1,0 +1,103 @@
+/* The loading screen of the inner pages, and the shimmer on photos (PageLoader.tsx). Imported in order by app/globals.css. */
+
+.loader {
+  display: none;
+}
+.js .loader {
+  --v: 0;
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background-color: var(--navy);
+  background-image:
+    linear-gradient(rgba(70, 136, 189, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(70, 136, 189, 0.07) 1px, transparent 1px);
+  background-size: 96px 96px;
+  background-position: center;
+  touch-action: none;
+  /* should the scripts never arrive, the page still shows */
+  animation: loader-give-up 0.4s 25s forwards;
+}
+.js.is-loaded .loader {
+  animation: none;
+  pointer-events: none;
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.75s cubic-bezier(0.76, 0, 0.24, 1), visibility 0s 0.75s;
+}
+@keyframes loader-give-up {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+/* the crest: faint, and filling from the bottom */
+.loader-crest {
+  position: relative;
+  width: clamp(130px, 17vmin, 190px);
+  aspect-ratio: 1;
+}
+.loader-crest img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.loader-crest img:first-child {
+  opacity: 0.14;
+  filter: grayscale(1);
+}
+.loader-crest img:last-child {
+  clip-path: inset(calc((1 - var(--v)) * 100%) 0 0 0);
+}
+/* the same counter as the front page's opening */
+.loader-label,
+.loader-count {
+  position: absolute;
+  left: clamp(20px, 4vw, 54px);
+  margin: 0;
+}
+.loader-label {
+  bottom: calc(clamp(8px, 3vh, 40px) + clamp(3.6rem, 12vw, 9.5rem) + 6px);
+  color: var(--sky);
+  font: 500 0.95rem var(--body);
+}
+.loader-count {
+  bottom: clamp(8px, 3vh, 40px);
+  color: #fff;
+  font-family: var(--font-num), "Anton", sans-serif;
+  font-size: clamp(3.6rem, 12vw, 9.5rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js.is-loaded .loader {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 0.3s, visibility 0s 0.3s;
+  }
+}
+
+/* a photo that has not arrived yet */
+.img-wait {
+  background: linear-gradient(100deg, #0a2236 35%, #16405c 50%, #0a2236 65%) 0 0 / 300% 100%;
+  animation: img-wait 1.4s linear infinite;
+}
+@keyframes img-wait {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .img-wait {
+    animation: none;
+  }
+}

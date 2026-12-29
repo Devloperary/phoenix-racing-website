@@ -1,8 +1,8 @@
 "use client";
 
-// Pieces of the Ashwath page (/ashwath): the page hero, the systems and the gallery.
+// Pieces of the Ashwath page (/ashwath): the text over the opening, the systems and the gallery.
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -12,67 +12,54 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export function AshwathHero() {
-  const root = useRef<HTMLElement>(null);
-  useGSAP(
-    () => {
-      if (reduced()) return;
-      const q = gsap.utils.selector(root);
-      gsap
-        .timeline({ defaults: { ease: "power3.out" } })
-        .from(q(".ah-name span"), { yPercent: 110, duration: 1, stagger: 0.05, ease: "expo.out" })
-        .fromTo(q(".ah-photo"), { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 1.1, ease: "power3.inOut" }, 0.2)
-        .from(q(".ah-photo img"), { scale: 1.12, duration: 1.6 }, 0.2)
-        .from(q(".ah-copy > *"), { opacity: 0, y: 20, duration: 0.7, stagger: 0.08 }, 0.6)
-        .from(q(".ah-stats li"), { opacity: 0, y: 20, duration: 0.6, stagger: 0.07 }, 0.8);
-    },
-    { scope: root },
-  );
+const JUMPS = [
+  ["#tsac-3d", "Battery pack"],
+  ["#drawings", "Drawings"],
+  ["#systems", "Systems"],
+  ["#photos", "Photos"],
+];
 
+/** The opening of the page: stands over the 3D car (components/story3d/). */
+export function AshwathOpening() {
   return (
-    <section ref={root} className="ah" aria-labelledby="ah-title">
-      <nav className="crumbs wrap" aria-label="Breadcrumb">
+    <div className="ah">
+      <nav className="crumbs fx" aria-label="Breadcrumb">
         <a href="/garage">The Garage</a>
         <span aria-hidden="true">/</span>
         <span aria-current="page">Ashwath</span>
       </nav>
-      <h1 id="ah-title" className="ah-name" aria-label="Ashwath">
+      <h1 id="car-3d-t" className="ah-name" aria-label="Ashwath">
         {"ASHWATH".split("").map((l, i) => (
-          <span key={i} aria-hidden="true">
+          <span key={i} aria-hidden="true" className="fx" style={{ "--i": (i / 7).toFixed(2) } as CSSProperties}>
             {l}
           </span>
         ))}
       </h1>
-      <div className="ah-grid wrap">
-        <div className="ah-copy">
-          <p className="ah-lede">
-            Our electric single-seater, designed and built by students at SVNIT Surat, and taken to Supra SAE India 2026
-            as car EV-15.
-          </p>
-          <ul className="ah-stats">
-            {heroStats.map((s) => (
-              <li key={s.label}>
-                <b>
-                  {s.value}
-                  {s.unit && <small>{s.unit}</small>}
-                </b>
-                <span>{s.label}</span>
-              </li>
+      <div className="ah-foot">
+        <div className="ah-copy fx">
+          <p className="ah-lede">Our electric single-seater, designed and built by students at SVNIT Surat.</p>
+          <p className="ah-hint">Scroll to walk around it. Drag to turn it.</p>
+          <nav className="ah-jumps" aria-label="On this page">
+            {JUMPS.map(([href, label]) => (
+              <a key={href} href={href}>
+                {label}
+              </a>
             ))}
-          </ul>
+          </nav>
         </div>
-        <figure className="ah-photo">
-          <Image
-            src="/images/car/hero.webp"
-            alt="Ashwath in three-quarter view outside the pits at Buddh International Circuit"
-            width={1280}
-            height={853}
-            sizes="(max-width: 900px) 100vw, 60vw"
-            priority
-          />
-        </figure>
+        <ul className="ah-stats fx" style={{ "--i": 0.4 } as CSSProperties}>
+          {heroStats.map((s) => (
+            <li key={s.label}>
+              <b>
+                {s.value}
+                {s.unit && <small>{s.unit}</small>}
+              </b>
+              <span>{s.label}</span>
+            </li>
+          ))}
+        </ul>
       </div>
-    </section>
+    </div>
   );
 }
 
@@ -104,7 +91,7 @@ export function Systems() {
   );
 
   return (
-    <section ref={root} className="systems" aria-labelledby="systems-title">
+    <section ref={root} id="systems" className="systems" aria-labelledby="systems-title">
       <div className="wrap systems-head">
         <h2 id="systems-title" className="h2">
           System by system
@@ -143,6 +130,11 @@ export function Systems() {
                   ))}
                 </dl>
                 <p className="sys-text">{s.text}</p>
+                {s.in3D && (
+                  <a className="sys-3d" href={s.in3D}>
+                    See it in 3D
+                  </a>
+                )}
                 {s.story && (
                   <aside className="sys-story">
                     <h4>{s.story.title}</h4>
@@ -160,7 +152,7 @@ export function Systems() {
 
 export function CarGallery() {
   return (
-    <section className="band gallery car-gallery" aria-labelledby="cg-title">
+    <section id="photos" className="band gallery car-gallery" aria-labelledby="cg-title">
       <div className="wrap">
         <h2 id="cg-title" className="h2">
           Ashwath at Supra SAE India 2026

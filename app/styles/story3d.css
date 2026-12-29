@@ -1,0 +1,479 @@
+/* The 3D scenes on the Ashwath page (components/story3d/). Imported in order by app/globals.css. */
+
+.s3d {
+  --s3d-bg: #030c14;
+  position: relative;
+  isolation: isolate;
+  background: var(--s3d-bg);
+  scroll-margin-top: 0;
+}
+/* the scene stays on screen while the text scrolls over it */
+.s3d-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+}
+.s3d-poster,
+.s3d-canvas,
+.s3d-labels {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.s3d-poster {
+  object-fit: cover;
+}
+.s3d-canvas {
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.s3d.is-ready .s3d-canvas {
+  opacity: 1;
+}
+.s3d-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.s3d-loading {
+  position: absolute;
+  right: var(--sheet-inset-x);
+  bottom: max(20px, env(safe-area-inset-bottom));
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.is-ready .s3d-loading,
+.is-flat .s3d-loading {
+  display: none;
+}
+
+/* the page colour fades into the darker scene and out again */
+.s3d::before,
+.s3d::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  height: 18vh;
+  pointer-events: none;
+}
+.s3d::before {
+  top: 0;
+  background: linear-gradient(var(--navy), transparent);
+}
+.s3d::after {
+  bottom: 0;
+  background: linear-gradient(transparent, var(--navy));
+}
+.s3d + .s3d::before,
+.s3d:has(+ .s3d)::after {
+  height: 8vh;
+}
+
+/* ---------- text ---------- */
+/* Every stop has the same length of scroll, and the camera divides the whole evenly. The words sit in layers over the
+   scene and stay in place; Story3D.tsx sets how far each layer has arrived (--in) and gone (--out). */
+.s3d {
+  --stop: 165vh;
+}
+.s3d-page {
+  position: relative;
+  z-index: 2;
+  height: calc(var(--last) * var(--stop) + 100vh);
+  margin-top: -100vh;
+  touch-action: pan-y; /* a sideways drag turns the scene, an upright one scrolls */
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+@supports (height: 100lvh) {
+  .s3d-page {
+    height: calc(var(--last) * var(--stop) + 100lvh);
+    margin-top: -100lvh;
+  }
+}
+.s3d-page.is-held {
+  cursor: grabbing;
+}
+.s3d-anchor {
+  position: absolute;
+  top: calc(var(--n) * var(--stop));
+}
+.s3d-words {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.s3d-stop {
+  --in: 1;
+  --out: 0;
+  position: absolute;
+  inset: 0;
+  padding: 0 clamp(20px, 6vw, 96px);
+  pointer-events: none;
+}
+.s3d-stop a,
+.s3d-stop button {
+  pointer-events: auto;
+}
+.s3d-stop.is-off a,
+.s3d-stop.is-off button {
+  visibility: hidden;
+}
+/* arriving, a word rises into place; leaving, it drifts up out of focus, one after the other */
+.fx {
+  --came: clamp(0, var(--in) * 1.6 - var(--i, 0.6) * 0.6, 1);
+  --gone: clamp(0, var(--out) * 1.6 - var(--i, 0.6) * 0.6, 1);
+  opacity: calc(var(--came) * (1 - var(--gone)));
+  transform: translate3d(0, calc((1 - var(--came)) * 26px - var(--gone) * 60px), 0);
+}
+.is-moving .fx {
+  filter: blur(calc((1 - var(--came) + var(--gone)) * 9px));
+  will-change: transform, opacity, filter;
+}
+/* only the big words blur: two dozen small ones at once would cost laptops their smooth frame rate */
+.is-moving p .fx,
+.is-moving li.fx {
+  filter: none;
+}
+.s3d-w {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: reduce) {
+  .s3d-stop .fx {
+    transform: none;
+    filter: none;
+  }
+}
+.s3d-t {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  max-width: 23rem;
+  height: 100%;
+}
+/* a soft shade behind the words, so they read over the car */
+.s3d-stop:not(.s3d-end) .s3d-t::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: calc(37rem + clamp(20px, 6vw, 96px));
+  opacity: calc(var(--in) * (1 - var(--out)));
+  background: radial-gradient(100% 58% at 0% 50%, rgba(3, 12, 20, 0.94) 42%, transparent);
+}
+.s3d-t h2,
+.s3d-t h3 {
+  margin: 0 0 0.4em;
+  font-family: var(--display);
+  font-weight: 900;
+  font-variation-settings: "wdth" 112;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  color: var(--paper);
+}
+.s3d-t h2 {
+  width: max-content;
+  max-width: min(29rem, 100vw - 40px);
+  font-size: clamp(2.4rem, 5.4vw, 4.8rem);
+}
+.s3d-t p {
+  margin: 0;
+  color: #b3c5d1;
+  font-size: 1.05rem;
+  text-wrap: pretty;
+}
+.s3d-t .s3d-hint {
+  margin-top: 1.4rem;
+  color: var(--paper);
+}
+.s3d-skip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.4rem;
+  color: var(--sky);
+  text-underline-offset: 4px;
+}
+.s3d-t ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: s3d;
+}
+.s3d-t li {
+  counter-increment: s3d;
+  display: grid;
+  grid-template-columns: 1.6em 1fr;
+  padding: 0.5em 0;
+  color: #9fb3c0;
+  transition: color 0.25s;
+}
+.s3d-t li::before {
+  content: counter(s3d);
+  font-weight: 600;
+}
+.s3d-t li.is-on {
+  color: var(--paper);
+}
+.s3d-t li.is-on::before {
+  color: var(--sky);
+}
+
+/* ---------- the scene as the opening of a page ---------- */
+.s3d-opening::before {
+  display: none;
+}
+.s3d.is-flat .ah,
+html:not(.js) .ah {
+  padding: 0;
+}
+/* smoother: while a scene fills the screen, rest what is hidden behind it and the blur in front of it */
+html.in-3d .amb {
+  visibility: hidden;
+}
+html.in-3d .site-header * {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ---------- last stop: buttons ---------- */
+.s3d-end .s3d-t {
+  justify-content: flex-start;
+  padding-top: calc(var(--sheet-top) + 20px);
+}
+.s3d-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 14px;
+  padding: 0 12px;
+}
+.s3d-bar > div {
+  display: flex;
+  padding: 3px;
+  border: 1px solid #29495d;
+  border-radius: 10px;
+  background: rgba(5, 18, 29, 0.88);
+}
+.s3d-bar button {
+  min-height: 44px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: #c9d9e3;
+  font: 500 0.94rem/1 var(--body);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.s3d-bar button:hover {
+  background: #12324a;
+  color: #fff;
+}
+.s3d-bar button[aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--navy);
+}
+
+/* ---------- the tour's pause button ---------- */
+.s3d-play {
+  position: absolute;
+  right: clamp(16px, 3vw, 40px);
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid #29495d;
+  border-radius: 50%;
+  background: rgba(5, 18, 29, 0.7);
+  color: var(--paper);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0s 0.3s, border-color 0.25s;
+}
+.s3d-play:hover {
+  border-color: var(--sky);
+}
+.s3d-play::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  clip-path: polygon(0 0, 36% 0, 36% 100%, 64% 100%, 64% 0, 100% 0, 100% 100%, 0 100%);
+}
+.tour-off .s3d-play::before {
+  translate: 2px 0;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.in-3d .is-ready .s3d-end.is-off ~ .s3d-play {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s, border-color 0.25s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .s3d-play {
+    display: none;
+  }
+}
+
+/* ---------- part names ---------- */
+.s3d-labels {
+  pointer-events: none;
+}
+.s3d-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  visibility: hidden;
+  color: var(--paper);
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+.s3d-label i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px;
+  border-radius: 50%;
+  background: var(--sky);
+}
+.s3d-label svg {
+  position: absolute;
+  overflow: visible;
+}
+.s3d-label line {
+  stroke: var(--sky);
+  stroke-width: 1;
+  opacity: 0.75;
+}
+.s3d-label span {
+  position: absolute;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(3, 12, 20, 0.82);
+  white-space: nowrap;
+}
+
+/* ---------- phones and other tall screens: the scene on top, the words below ---------- */
+@media (max-aspect-ratio: 105/100) {
+  .s3d {
+    --stop: 155vh;
+  }
+  .s3d-play {
+    top: 51%;
+    bottom: auto;
+  }
+  .s3d-t {
+    justify-content: flex-end;
+    max-width: 32rem;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+  .s3d-end .s3d-t {
+    padding-bottom: 0;
+  }
+  .s3d-stop:not(.s3d-end) .s3d-t::before {
+    inset: 46% 0 0;
+    width: auto;
+    background: linear-gradient(transparent, rgba(3, 12, 20, 0.9) 55%);
+  }
+  .s3d-loading {
+    top: calc(var(--sheet-top) + 12px);
+    bottom: auto;
+  }
+  .s3d-t h3 {
+    font-size: 2.05rem;
+  }
+  .s3d-t p {
+    font-size: 1rem;
+  }
+  .s3d-label {
+    font-size: 0.78rem;
+  }
+  .s3d-bar button {
+    padding: 0 12px;
+  }
+}
+
+/* ---------- no 3D (old device, data saver, or scripts off): the picture, then the words as a list ---------- */
+.s3d.is-flat .s3d-stage,
+html:not(.js) .s3d-stage {
+  position: relative;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+.s3d.is-flat .s3d-page,
+html:not(.js) .s3d-page {
+  height: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 28px clamp(24px, 4vw, 56px);
+  margin: 0;
+  padding: clamp(28px, 5vw, 56px) clamp(20px, 6vw, 96px) clamp(56px, 8vw, 104px);
+  cursor: auto;
+  user-select: auto;
+  -webkit-user-select: auto;
+}
+.s3d.is-flat .s3d-words,
+html:not(.js) .s3d-words {
+  display: contents;
+}
+.s3d.is-flat .s3d-stop,
+html:not(.js) .s3d-stop {
+  position: static;
+  padding: 0;
+}
+.s3d.is-flat .s3d-open,
+html:not(.js) .s3d-open {
+  grid-column: 1 / -1;
+}
+.s3d.is-flat .s3d-t,
+html:not(.js) .s3d-t {
+  height: auto;
+  padding: 0;
+}
+.s3d.is-flat .s3d-t h2,
+.s3d.is-flat .s3d-t h3,
+html:not(.js) .s3d-t h2,
+html:not(.js) .s3d-t h3 {
+  font-size: 1.5rem;
+}
+.s3d.is-flat .s3d-t::before,
+.s3d.is-flat .s3d-hint,
+.s3d.is-flat .ah-hint,
+.s3d.is-flat .s3d-skip,
+.s3d.is-flat .s3d-end,
+.s3d.is-flat .s3d-anchor,
+.s3d.is-flat .s3d-play,
+html:not(.js) .s3d-t::before,
+html:not(.js) .s3d-hint,
+html:not(.js) .ah-hint,
+html:not(.js) .s3d-loading,
+html:not(.js) .s3d-end,
+html:not(.js) .s3d-play {
+  display: none;
+}
+@media (max-aspect-ratio: 105/100) {
+  .s3d.is-flat .s3d-stage,
+  html:not(.js) .s3d-stage {
+    aspect-ratio: 4 / 5;
+  }
+}

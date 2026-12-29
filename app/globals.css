@@ -5,10 +5,12 @@
 @import "./styles/buttons.css";
 @import "./styles/layout.css";
 @import "./styles/preloader.css";
+@import "./styles/page-loader.css";
 @import "./styles/hero.css";
 @import "./styles/galleries.css";
-@import "./styles/blueprint.css";
+@import "./styles/car-reveal.css";
 @import "./styles/ashwath.css";
+@import "./styles/story3d.css";
 @import "./styles/garage.css";
 @import "./styles/inner-pages.css";
 @import "./styles/home.css";
@@ -18,6 +20,5 @@
 @import "./styles/ambient.css";
 @import "./styles/hero-figures.css";
 @import "./styles/car-stage.css";
-@import "./styles/blueprint-details.css";
 @import "./styles/inside-ashwath.css";
 @import "./styles/crew-figures.css";

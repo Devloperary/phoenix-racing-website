@@ -24,5 +24,4 @@ export const drivePieces: DrivePiece[] = [
 // Chain pitch line (12.7 mm pitch) round both sprockets, in sheet mm, for the running-chain overlay
 export const chainPath = "M2549.0 1201.8 L2386.5 1304.5 A30.5 30.5 0 0 0 2386.6 1356.2 L2549.3 1458.4 A151.6 151.6 0 1 0 2549.0 1201.8 Z";
 export const chainLength = 1093.0;
-export const sprocketCentres = { big: [2630.0, 1330.0], small: [2402.8, 1330.3] } as const;
 export const finalDrive = 75 / 15;

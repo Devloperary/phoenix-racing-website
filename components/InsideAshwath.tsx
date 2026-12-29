@@ -1,8 +1,7 @@
 "use client";
 
-// "Inside Ashwath": (phones only: the chassis drawing first, standing in for the big blueprint), then the
-// drivetrain and the battery pack (TSAC) side by side, each in plan straight from the
-// team's CAD, with its details underneath. Each drawing plays by itself once it is on screen: it draws piece
+// "Inside Ashwath" (Ashwath page): the chassis across the full width, then the drivetrain and the battery pack
+// (TSAC) side by side, each drawn straight from the team's CAD with its details beside or under it. Each drawing plays by itself once it is on screen: it draws piece
 // by piece, then comes apart with labels and stays apart. Phones: the two stack. Reduced motion: shown apart.
 import { useRef } from "react";
 import gsap from "gsap";
@@ -25,7 +24,7 @@ const LEFT = new Set(["motor-a", "motor-b", "sprocket15"]); // labels: motor sta
 const DRIVE_VIEW = { x: 1760, y: 1750, w: 1620, h: 960 };
 const TSAC_VIEW = { x: -290, y: -360, w: 1000, h: 1010 };
 
-// Chassis (phones): side elevation above plan, from the same CAD line work as the blueprint, in model mm.
+// Chassis: side elevation above plan, from our CAD, in model mm.
 const FRAME_SIDE = { x: -528.9, y: -1326.9, w: 2388.2, h: 1277.3 };
 const FRAME_TOP = { x: -528.9, y: -331.7, w: 2388.2, h: 663.4 };
 const TOP_DY = 462; // plan drawn below the elevation
@@ -75,7 +74,7 @@ export default function InsideAshwath() {
       };
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // chassis (phones): elevation then plan draw left to right, then the view labels
+        // chassis: elevation then plan draw left to right, then the view labels
         gsap
           .timeline({ scrollTrigger: { trigger: q(".ix-chassis")[0], start: "top 75%", toggleActions: "play none none none" } })
           .fromTo(q(".ix-scan-frame-side"), { attr: { width: 0 } }, { attr: { width: FRAME_SIDE.w + 40 }, duration: 1.4, ease: "power1.inOut" })
@@ -97,11 +96,13 @@ export default function InsideAshwath() {
   );
 
   return (
-    <section ref={root} className="ia" aria-labelledby="ia-title">
+    <section ref={root} id="drawings" className="ia" aria-labelledby="ia-title">
       <div className="wrap">
         <header className="ia-head">
-          <p className="ia-kicker">Inside Ashwath</p>
-          <h2 id="ia-title">What makes it go, taken apart</h2>
+          <h2 id="ia-title" className="h2">
+            Inside Ashwath
+          </h2>
+          <p className="lede">The frame, the drivetrain and the battery pack. Every line comes from our CAD.</p>
         </header>
 
         <div className="ia-grid">
@@ -255,7 +256,6 @@ export default function InsideAshwath() {
             </figcaption>
           </figure>
         </div>
-        <p className="ia-note">Every line in these drawings comes from our CAD, in millimetres.</p>
       </div>
     </section>
   );

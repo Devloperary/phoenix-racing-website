@@ -22,7 +22,7 @@ export const tsacPieces: TsacPiece[] = [
 export const tsacModulesEnd: [number, number, number, number] = [-131.1, -232.3, 302.3, 289.4];
 export const tsacCells = 320;
 
-// Exploded plan (used by the blueprint detail and Inside Ashwath): how far each piece moves, in plan mm.
+// Exploded plan (used by Inside Ashwath): how far each piece moves, in plan mm.
 export const TSAC_APART: Record<string, [number, number]> = {
   box: [0, 0], "module-1": [-170, 0], "module-2": [-80, 0], "module-3": [80, 0], "module-4": [170, 0],
   bms: [0, -190], connector: [-140, 150], airs: [0, 130], fuse: [0, 210], precharge: [0, 210], imd: [0, 260], pcb: [0, 260],

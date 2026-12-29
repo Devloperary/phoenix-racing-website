@@ -1,0 +1,215 @@
+/* The real car with its callouts, on the Ashwath page (CarReveal.tsx). Imported in order by app/globals.css. */
+
+.cr {
+  position: relative;
+  padding: clamp(56px, 8vw, 112px) 0 clamp(72px, 10vw, 128px);
+}
+.cr-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+  align-items: end;
+  gap: 24px 48px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+.cr-title {
+  margin: 0;
+  color: var(--paper);
+  font-family: var(--display);
+  font-weight: 900;
+  font-variation-settings: "wdth" 125;
+  font-size: clamp(2.8rem, 7vw, 6.2rem);
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+}
+.cr-lede {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+/* the figure is 16:9 on wide screens; the 3:2 photo and everything on it move together */
+.cr-figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background: #0a2236;
+}
+.cr-frame {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  translate: -50% 0;
+  /* labels are sized to the photo, not the window, so they keep their places at any screen shape */
+  container-type: inline-size;
+}
+.cr-photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.cr-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cr-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(7, 27, 43, 0.72) 0%, rgba(7, 27, 43, 0) 24%),
+    linear-gradient(0deg, rgba(7, 27, 43, 0.78) 0%, rgba(7, 27, 43, 0) 26%);
+  pointer-events: none;
+}
+.cr-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.cr-lines line {
+  stroke: var(--ice);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.cr-callouts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cr-dot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--ice);
+  box-shadow: 0 0 0 4px rgba(131, 215, 234, 0.25), 0 0 18px rgba(131, 215, 234, 0.8);
+}
+.cr-dot b {
+  display: none;
+}
+/* centre-of-gravity mark for the mass callout */
+.cr-dot.is-cog {
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  background: conic-gradient(#fff 0 25%, #071b2b 0 50%, #fff 0 75%, #071b2b 0);
+  border: 1px solid #fff;
+  box-shadow: 0 0 10px rgba(131, 215, 234, 0.6);
+}
+.cr-label {
+  position: absolute;
+  left: var(--x);
+  top: var(--ly);
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  max-width: 23cqw;
+  padding-left: 12px;
+  border-left: 2px solid var(--arc);
+}
+.cr-label.is-up {
+  translate: 0 -100%;
+}
+.cr-label.is-right {
+  translate: -100% 0;
+  padding: 0 12px 0 0;
+  border-left: 0;
+  border-right: 2px solid var(--arc);
+  text-align: right;
+}
+.cr-label.is-up.is-right {
+  translate: -100% -100%;
+}
+.cr-k {
+  color: var(--arc-2);
+  font-size: clamp(0.68rem, 1.05cqw, 0.82rem);
+  font-weight: 500;
+}
+.cr-v {
+  color: var(--paper);
+  font-size: clamp(0.78rem, 1.4cqw, 1.05rem);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.cr-list {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .cr-head {
+    grid-template-columns: 1fr;
+  }
+  .cr-figure {
+    aspect-ratio: 3 / 2;
+  }
+  .cr-frame {
+    top: 0;
+    width: 100%;
+  }
+  .cr-label,
+  .cr-lines {
+    display: none;
+  }
+  .cr-dot {
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0 -11px;
+    display: grid;
+    place-items: center;
+    background: var(--carbon);
+    border: 1.5px solid var(--ice);
+    box-shadow: none;
+  }
+  .cr-dot b,
+  .cr-dot.is-cog b {
+    display: block;
+    color: var(--paper);
+    font-size: 0.72rem;
+  }
+  .cr-dot.is-cog {
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0 -11px;
+    background: var(--carbon);
+    border: 1.5px solid var(--ice);
+    box-shadow: none;
+  }
+  .cr-list {
+    display: block;
+    margin: 20px auto 0;
+    padding: 0 var(--sheet-inset-x);
+    list-style: none;
+    counter-reset: cr;
+  }
+  .cr-list li {
+    counter-increment: cr;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    column-gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(131, 215, 234, 0.18);
+  }
+  .cr-list li::before {
+    content: counter(cr);
+    grid-row: span 2;
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid var(--ice);
+    border-radius: 50%;
+    font-size: 0.72rem;
+    color: var(--paper);
+  }
+}

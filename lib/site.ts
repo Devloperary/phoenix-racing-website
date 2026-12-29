@@ -23,27 +23,6 @@ export const contact = {
   linkedin: "https://www.linkedin.com/company/phoenix-racing-svnit/",
 };
 
-// "Ashwath, on paper": numbered parts on the chassis drawing (balloons 1–6, in this order)
-export const blueprintParts: { name: string; note?: string }[] = [
-  { name: "Front bulkhead" },
-  { name: "Front hoop" },
-  { name: "Main hoop" },
-  { name: "Main hoop bracing" },
-  { name: "Rear frame", note: "Motors and chain drive" },
-  { name: "Side impact structure" },
-];
-
-// Key data in the drawing's title block (and the list under it on phones)
-export const keyData: { label: string; value: string }[] = [
-  { label: "Frame", value: "AISI 1080 tubular space frame" },
-  { label: "Drive", value: "2 × AGNI 119R motors" },
-  { label: "Peak torque", value: "136 N·m combined" },
-  { label: "Final drive", value: "5 : 1 chain reduction" },
-  { label: "Tyres", value: "MRF ZTWS 200/540-13" },
-  { label: "Brakes", value: "Dual-circuit hydraulic, 60 : 40" },
-  { label: "Mass", value: "About 300 kg, 45 : 55" },
-];
-
 export const departments: { name: string; what: string }[] = [
   { name: "Powertrain", what: "Motors, motor controller and the chain drive that turn stored energy into torque at the wheels." },
   { name: "Accumulator & HV", what: "The battery pack, its management system and the high-voltage safety chain around it." },

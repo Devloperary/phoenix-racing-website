@@ -1,7 +1,7 @@
 "use client";
 
 // Text and cards rise into place as they scroll into view, on every page.
-// Heroes, the Garage blueprint and the Ashwath page keep their own animations.
+// Heroes, the 3D scenes and the drawings keep their own animations.
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
