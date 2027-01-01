@@ -43,6 +43,9 @@
   flex: none;
   animation: show-run 60s linear infinite;
 }
+.show-run:focus-visible ul {
+  animation-play-state: paused;
+}
 .show-run li {
   flex: none;
   overflow: hidden;

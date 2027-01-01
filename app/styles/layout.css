@@ -244,7 +244,6 @@ figcaption {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 8px;
 }
 .ft-pages {
   grid-template-columns: 1fr 1fr;
@@ -256,6 +255,8 @@ figcaption {
   line-height: 1.6;
 }
 .ft-cols a {
+  display: inline-block;
+  padding-block: 4px; /* room for a thumb; more on phones */
   color: rgba(232, 238, 240, 0.86);
 }
 .ft-bottom {
@@ -295,6 +296,9 @@ figcaption {
     --sheet-top: 64px;
   }
 
+  .ft-cols a {
+    padding-block: 8px;
+  }
   .brand-name {
     font-size: 0.92rem;
   }

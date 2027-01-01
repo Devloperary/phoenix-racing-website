@@ -2,7 +2,7 @@
 
 /* The Team band (Crew page): Ashwath in the middle, the departments on an orbit round it,
    over a dark workshop photo that fills the screen */
-.sec-team { padding-top: 0; }
+.sec-team { padding-top: 0; scroll-margin-top: 32px; }
 .dw {
   position: relative;
   isolation: isolate;
@@ -198,7 +198,7 @@
     width: 6.4em;
     max-width: none;
     text-align: center;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     line-height: 1.15;
     padding: 2px 4px;
     border-radius: 4px;

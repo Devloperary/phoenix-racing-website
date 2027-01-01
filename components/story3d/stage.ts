@@ -9,9 +9,9 @@ import { loadTextures, type TextureName, type Textures } from "./textures";
 
 export type Vec = [number, number, number];
 /** One camera stop: direction to look from, point to look at, half width and half height that must fit, focus point, lens opening. */
-export type Stop = { from: Vec; at: Vec; w: number; h: number; focus: Vec; open: number; /** lift the picture on phones */ lift?: number; /** move the picture on wide screens, in half screens: right, down */ pan?: [number, number] };
+type Stop = { from: Vec; at: Vec; w: number; h: number; focus: Vec; open: number; /** lift the picture on phones */ lift?: number; /** move the picture on wide screens, in half screens: right, down */ pan?: [number, number] };
 
-export type Frame = {
+type Frame = {
   /** scroll position in stops, 0 .. last */
   p: number;
   /** the stop we are leaving, and how far we are to the next one (0..1) */
@@ -35,7 +35,7 @@ export type Actor = {
   /** extra camera distance (0 = none) and extra turn, for the current frame */
   camera?(f: Frame): { back: number; turn: number };
 };
-export type Label = { text: string; dx: number; dy: number; at(v: THREE.Vector3): THREE.Vector3; opacity(f: Frame): number };
+type Label = { text: string; dx: number; dy: number; at(v: THREE.Vector3): THREE.Vector3; opacity(f: Frame): number };
 export type Kit = {
   scene: THREE.Scene;
   renderer: THREE.WebGLRenderer;
@@ -60,7 +60,7 @@ export type SceneDef = {
   build(kit: Kit, model: THREE.Group): Promise<Actor> | Actor;
 };
 
-export const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const ramp = (a: number, b: number, x: number) => {
   const t = clamp((x - a) / (b - a));
   return t * t * (3 - 2 * t);
@@ -81,7 +81,7 @@ const reading = (text: string) => clamp(0.8 + text.trim().split(/\s+/).length * 
 /** the same turn, the short way round */
 const short = (a: number) => ((((a + Math.PI) % TAU) + TAU) % TAU) - Math.PI;
 
-export const SKY = new THREE.Color("#030c14");
+const SKY = new THREE.Color("#030c14");
 export const HORIZON = new THREE.Color("#0a2132");
 
 /** Lamps as [x, y, z, width, height, strength, colour], baked into an environment map for the reflections. */
@@ -147,6 +147,24 @@ export function unpack(o: THREE.Mesh, pivot = new THREE.Vector3()) {
   return g;
 }
 
+/** /ashwath?fps shows the frame rate while a scene moves. Add &fixed to switch the phone version off. */
+function makeMeter() {
+  const box = document.getElementById("fps") ?? document.createElement("output");
+  box.id = "fps";
+  box.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:999;padding:8px 12px;border-radius:8px;background:#000;color:#fff;font:600 15px monospace";
+  document.body.append(box);
+  const times: number[] = [];
+  let seen = 0;
+  return (ms: number, pixels: number) => {
+    if (++seen <= 120 || ms > 250) return; // let it settle first
+    times.push(ms);
+    if (times.length % 30) return;
+    const mean = times.reduce((a, b) => a + b) / times.length;
+    const slow = [...times].sort((a, b) => a - b)[Math.floor(times.length * 0.95)];
+    box.textContent = `${Math.round(1000 / mean)} fps | slowest ${Math.round(1000 / slow)} | ${(pixels / 1e6).toFixed(1)}M px | ${times.length}`;
+  };
+}
+
 /** Starts a scene inside `root`. Returns a function that stops it and frees its memory. */
 export function mountStage(root: HTMLElement, def: SceneDef, on: { progress(v: number): void; ready(): void; fail(e: unknown): void }) {
   const host = root.querySelector<HTMLElement>(".s3d-canvas")!;
@@ -156,6 +174,7 @@ export function mountStage(root: HTMLElement, def: SceneDef, on: { progress(v: n
   const heads = words.map((w) => w.querySelector<HTMLElement>("h1, h2, h3"));
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const small = matchMedia("(pointer: coarse)").matches || innerWidth < 700;
+  const mouse = matchMedia("(hover: hover)").matches;
   const stop = new AbortController();
   const listen = { signal: stop.signal };
 
@@ -174,7 +193,10 @@ export function mountStage(root: HTMLElement, def: SceneDef, on: { progress(v: n
   const gl = renderer.getContext();
   const info = gl.getExtension("WEBGL_debug_renderer_info");
   const chip = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
-  const modest = small || /intel|adreno|mali|powervr|swiftshader|basic render/i.test(chip);
+  const query = new URLSearchParams(location.search);
+  const fixed = query.has("fixed");
+  const meter = query.has("fps") ? makeMeter() : null;
+  const modest = !fixed && (small || /intel|adreno|mali|powervr|swiftshader|basic render/i.test(chip));
   let pixels = modest ? 1e6 : 3e6;
   // four samples per pixel are cheap on phones and on big graphics cards, but not on laptop chips
   const lens = new Lens(renderer, modest ? 16 : 24, modest && !small ? 2 : 4);
@@ -315,6 +337,8 @@ export function mountStage(root: HTMLElement, def: SceneDef, on: { progress(v: n
   const html = document.documentElement.classList;
   const tour = (dt: number) => {
     if (hand || html.contains("tour-off") || html.contains("menu-open")) return hold();
+    // someone is on a link here with the mouse or the keyboard: moving on would take it away from them
+    if (root.querySelector(mouse ? "a:hover, :focus-visible:not([data-play])" : ":focus-visible:not([data-play])")) return hold();
     if (ride) {
       ride.t = Math.min(1, ride.t + dt / RIDE);
       scrollTo(0, mix(ride.from, ride.to, ramp(0, 1, ride.t)));
@@ -456,7 +480,7 @@ export function mountStage(root: HTMLElement, def: SceneDef, on: { progress(v: n
   let changes = 0;
   const start = { pixels, ms: 0 };
   const adapt = (ms: number) => {
-    if (ms > 250 || changes > 8) return;
+    if (fixed || ms > 250 || changes > 8) return;
     sum += ms;
     if (++count < 24) return;
     const mean = sum / count;
@@ -528,6 +552,7 @@ export function mountStage(root: HTMLElement, def: SceneDef, on: { progress(v: n
       need--;
       draw(dt, step);
       adapt(ms);
+      meter?.(ms, pixels);
     }
     tour(Math.min(0.1, ms / 1000));
   };

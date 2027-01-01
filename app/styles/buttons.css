@@ -75,6 +75,101 @@
   }
 }
 
+/* its small sister on the Ashwath page, for jumping up or down the page: the arrow runs through the disc */
+.btn-jump {
+  --disc: 30px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(6px, 3vw, 14px);
+  min-height: 46px;
+  padding: 0 7px 0 clamp(12px, 4vw, 18px);
+  overflow: hidden;
+  border: 1px solid rgba(131, 215, 234, 0.45);
+  border-radius: 999px;
+  background: rgba(7, 27, 43, 0.9);
+  color: var(--paper);
+  font: 700 clamp(0.8rem, 3.9vw, 0.95rem) / 1 var(--display);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.25s, border-color 0.25s, transform 0.25s;
+}
+.btn-jump i {
+  display: grid;
+  place-items: center;
+  width: var(--disc);
+  height: var(--disc);
+  overflow: hidden;
+  border-radius: 50%;
+  color: var(--navy);
+}
+.btn-jump.is-up i {
+  rotate: 180deg;
+}
+.btn-jump::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 7px;
+  top: calc(50% - var(--disc) / 2);
+  width: var(--disc);
+  height: var(--disc);
+  border-radius: 50%;
+  background: var(--sky);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-jump:active {
+  color: var(--navy);
+  border-color: var(--sky);
+  transform: scale(0.96);
+}
+.btn-jump:active::before {
+  transform: scale(14);
+}
+@media (hover: hover) {
+  .btn-jump:hover {
+    color: var(--navy);
+    border-color: var(--sky);
+  }
+  .btn-jump:hover::before {
+    transform: scale(14);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* one after the other when the page opens, so they read as buttons on a phone too */
+  .js.is-loaded .ah-jumps svg {
+    animation: btn-jump 0.7s calc(1.1s + var(--n) * 0.14s) cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .btn-jump:active svg {
+    animation: btn-jump 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .btn-jump:hover svg,
+  .js.is-loaded .ah-jumps .btn-jump:hover svg {
+    animation: btn-jump-again 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+@keyframes btn-jump {
+  50% {
+    transform: translateY(26px);
+  }
+  50.01% {
+    transform: translateY(-26px);
+  }
+}
+/* the same under another name, so pointing at a button plays it again */
+@keyframes btn-jump-again {
+  50% {
+    transform: translateY(26px);
+  }
+  50.01% {
+    transform: translateY(-26px);
+  }
+}
+
 .btn:active {
   transform: translateY(1px);
 }

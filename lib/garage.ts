@@ -16,7 +16,7 @@ export type EarlierCar = {
 
 export const tadit = {
   name: "Tadit",
-  year: "2024–25",
+  year: "2023–25",
   kind: "Electric Formula Student car",
   number: "E25",
   img: "/images/garage/tadit.webp",
@@ -30,7 +30,7 @@ export const tadit = {
   specs: [
     { k: "Motors", v: "2 × AGNI 119R" },
     { k: "Cells", v: "A123 20 Ah LFP, 48S2P" },
-    { k: "Pack", v: "172 V, 7.36 kWh" },
+    { k: "Pack", v: "172 V, 6.3 kWh" },
     { k: "Mass", v: "320 kg" },
     { k: "Wheelbase", v: "1540 mm" },
     { k: "Track", v: "1210 mm" },

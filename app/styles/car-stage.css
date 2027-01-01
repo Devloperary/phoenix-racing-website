@@ -126,7 +126,7 @@
 .cs-swatches button:hover .cs-thumb { opacity: 1; transform: translateY(-3px); }
 .cs-swatches button[aria-pressed="true"] .cs-thumb { opacity: 1; border-color: var(--sky); box-shadow: 0 0 0 3px rgba(131, 215, 234, 0.25); }
 .cs-swatches button[aria-pressed="true"] .cs-sy { color: var(--sky); }
-.cs-sy { font-size: 0.74rem; font-weight: 600; opacity: 0.8; }
+.cs-sy { font-size: 0.75rem; font-weight: 600; opacity: 0.8; }
 .cs-swatches button[aria-pressed="true"] .cs-sy { opacity: 1; }
 .cs-arrow {
   display: grid;

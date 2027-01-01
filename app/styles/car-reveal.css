@@ -132,7 +132,7 @@
 }
 .cr-k {
   color: var(--arc-2);
-  font-size: clamp(0.68rem, 1.05cqw, 0.82rem);
+  font-size: clamp(0.75rem, 1.05cqw, 0.82rem);
   font-weight: 500;
 }
 .cr-v {
@@ -175,7 +175,7 @@
   .cr-dot.is-cog b {
     display: block;
     color: var(--paper);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
   }
   .cr-dot.is-cog {
     width: 22px;
@@ -209,7 +209,7 @@
     place-items: center;
     border: 1.5px solid var(--ice);
     border-radius: 50%;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     color: var(--paper);
   }
 }

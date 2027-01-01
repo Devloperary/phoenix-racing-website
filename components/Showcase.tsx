@@ -30,12 +30,12 @@ export default function Showcase({
   flip?: boolean;
 }) {
   const [front, setFront] = useState(0);
-  const [hover, setHover] = useState(false); // mouse over the deck
+  const [held, setHeld] = useState(false); // mouse over the deck, or the keyboard on its buttons
   const [stopped, setStopped] = useState(false); // pause button
   const still = useSyncExternalStore(subscribeMotion, reducedMotion, () => false); // reduced motion
   const touch = useRef<number | null>(null);
   const n = photos.length;
-  const running = !hover && !stopped && !still;
+  const running = !held && !stopped && !still;
 
   const go = (step: number) => setFront((f) => (f + step + n) % n);
 
@@ -49,7 +49,13 @@ export default function Showcase({
   return (
     <section className={`show wrap${flip ? " show-flip" : ""}`} aria-labelledby={id}>
       <div className="show-card">{children}</div>
-      <div className="show-deck" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
+      <div
+        className="show-deck"
+        onMouseEnter={() => setHeld(true)}
+        onMouseLeave={() => setHeld(false)}
+        onFocus={(e) => e.target.matches(":focus-visible") && setHeld(true)}
+        onBlur={() => setHeld(false)}
+      >
         <div
           className="show-stack"
           onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
@@ -78,7 +84,8 @@ export default function Showcase({
           </div>
 
           <div className="show-ui">
-            <p className="show-cap" aria-live="polite">
+            {/* screen readers hear a new caption when someone moves the deck, not each time it moves by itself */}
+            <p className="show-cap" aria-live={running ? "off" : "polite"}>
               <b>
                 {String(front + 1).padStart(2, "0")}
                 <span> / {String(n).padStart(2, "0")}</span>

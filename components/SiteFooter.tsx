@@ -77,12 +77,16 @@ export default function SiteFooter() {
               </li>
               {contact.instagram && (
                 <li>
-                  <a href={contact.instagram}>Instagram</a>
+                  <a href={contact.instagram} target="_blank" rel="noopener noreferrer">
+                    Instagram
+                  </a>
                 </li>
               )}
               {contact.linkedin && (
                 <li>
-                  <a href={contact.linkedin}>LinkedIn</a>
+                  <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">
+                    LinkedIn
+                  </a>
                 </li>
               )}
             </ul>
@@ -91,7 +95,7 @@ export default function SiteFooter() {
       </div>
 
       <div className="wrap ft-bottom">
-        <span>© 2026 Phoenix Racing Electric, SVNIT Surat</span>
+        <span>© Phoenix Racing Electric, SVNIT Surat</span>
         <p className="ft-developed">
           Developed by{" "}
           <span className="ft-devs">

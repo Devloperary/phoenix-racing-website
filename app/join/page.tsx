@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { NextPage, PageHero } from "@/components/PageParts";
+import { deptSlug } from "@/lib/deptIcons";
+import { team } from "@/lib/crew";
 import { contact, departments } from "@/lib/site";
 import { joinNotes, joinSteps } from "@/lib/pages";
 
@@ -7,6 +9,9 @@ export const metadata: Metadata = {
   title: "Join",
   description: "How to join Phoenix Racing Electric, the Formula Student electric team of SVNIT Surat: written test, interview and junior training.",
 };
+
+// a department with nobody on The Crew page yet has nothing to link to
+const hasPeople = (department: string) => team.some((m) => m.department === department);
 
 export default function JoinPage() {
   const mail = contact.email ? `mailto:${contact.email}?subject=${encodeURIComponent("Recruitment")}` : null;
@@ -44,7 +49,7 @@ export default function JoinPage() {
           <p className="plain">
             {departments.map((d, i) => (
               <span key={d.name}>
-                <a href="/crew">{d.name}</a>
+                {hasPeople(d.name) ? <a href={`/crew?dept=${deptSlug(d.name)}#team`}>{d.name}</a> : d.name}
                 {i < departments.length - 2 ? ", " : i === departments.length - 2 ? " and " : "."}
               </span>
             ))}

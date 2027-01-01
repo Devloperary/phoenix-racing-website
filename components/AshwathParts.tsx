@@ -6,6 +6,7 @@ import { useRef, useState, type CSSProperties } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { ArrowDown } from "lucide-react";
 import { carGallery, heroStats, systems } from "@/lib/ashwath";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -18,6 +19,18 @@ const JUMPS = [
   ["#systems", "Systems"],
   ["#photos", "Photos"],
 ];
+
+/** A button to another part of this page: its arrow points the way the page will move. */
+function Jump({ href, up, n = 0, children }: { href: string; up?: boolean; n?: number; children: string }) {
+  return (
+    <a href={href} className={up ? "btn-jump is-up" : "btn-jump"} style={{ "--n": n } as CSSProperties}>
+      <span>{children}</span>
+      <i aria-hidden="true">
+        <ArrowDown size={16} strokeWidth={2.6} />
+      </i>
+    </a>
+  );
+}
 
 /** The opening of the page: stands over the 3D car (components/story3d/). */
 export function AshwathOpening() {
@@ -40,10 +53,10 @@ export function AshwathOpening() {
           <p className="ah-lede">Our electric single-seater, designed and built by students at SVNIT Surat in 2025–26.</p>
           <p className="ah-hint">Scroll to walk around it. Drag to turn it.</p>
           <nav className="ah-jumps" aria-label="On this page">
-            {JUMPS.map(([href, label]) => (
-              <a key={href} href={href}>
+            {JUMPS.map(([href, label], n) => (
+              <Jump key={href} href={href} n={n}>
                 {label}
-              </a>
+              </Jump>
             ))}
           </nav>
         </div>
@@ -131,9 +144,9 @@ export function Systems() {
                 </dl>
                 <p className="sys-text">{s.text}</p>
                 {s.in3D && (
-                  <a className="sys-3d" href={s.in3D}>
+                  <Jump href={s.in3D} up>
                     See it in 3D
-                  </a>
+                  </Jump>
                 )}
                 {s.story && (
                   <aside className="sys-story">
@@ -159,7 +172,7 @@ export function CarGallery() {
         </h2>
         <p className="lede">Buddh International Circuit, Greater Noida. Swipe or scroll sideways.</p>
       </div>
-      <ul className="gallery-strip">
+      <ul className="gallery-strip" tabIndex={0} aria-label="Photos of Ashwath at Supra SAE India 2026">
         {carGallery.map((g) => (
           <li key={g.src}>
             <Image src={g.src} alt={g.alt} width={g.w} height={g.h} sizes="(max-width: 900px) 80vw, 40vw" />

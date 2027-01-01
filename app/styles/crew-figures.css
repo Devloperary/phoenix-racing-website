@@ -41,7 +41,7 @@
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
 }
-/* a season such as 2024–25: smaller, on one line, in a line as tall as the others */
+/* years such as 2023–25: smaller, on one line, in a line as tall as the others */
 .crew-figs dd.is-long {
   font-size: clamp(1.65rem, 3.7vw, 3.4rem);
   line-height: clamp(2.6rem, 5vw, 4.4rem);

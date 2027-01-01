@@ -20,8 +20,3 @@ export const drivePieces: DrivePiece[] = [
   { id: "sprocket15", name: "Drive sprocket, 15 teeth", c: [1502.8, 0.0, 269.7], side: [2373.3, 1312.1, 64.2, 35.9], top: [2366.8, 2194.0, 72.1, 72.0] },
   { id: "chain", name: "Roller chain", c: [1677.0, -0.0, 270.1], side: [2366.6, 1171.3, 423.0, 318.1], top: [2364.4, 2219.7, 425.2, 20.6] },
 ];
-
-// Chain pitch line (12.7 mm pitch) round both sprockets, in sheet mm, for the running-chain overlay
-export const chainPath = "M2549.0 1201.8 L2386.5 1304.5 A30.5 30.5 0 0 0 2386.6 1356.2 L2549.3 1458.4 A151.6 151.6 0 1 0 2549.0 1201.8 Z";
-export const chainLength = 1093.0;
-export const finalDrive = 75 / 15;

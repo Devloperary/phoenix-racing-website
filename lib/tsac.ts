@@ -19,7 +19,6 @@ export const tsacPieces: TsacPiece[] = [
   { id: "imd", name: "Insulation monitor, Bender IR155", plan: [58.8, 236.0, 145.0, 18.2], end: [236.0, -177.0, 18.2, 64.0] },
   { id: "pcb", name: "Accumulator PCB", plan: [233.8, 232.3, 127.5, 34.3], end: [232.3, -196.6, 34.3, 154.0] },
 ];
-export const tsacModulesEnd: [number, number, number, number] = [-131.1, -232.3, 302.3, 289.4];
 export const tsacCells = 320;
 
 // Exploded plan (used by Inside Ashwath): how far each piece moves, in plan mm.

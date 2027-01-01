@@ -4,7 +4,8 @@
 // telemetry counter 000→100 → the crest lands in the centre → shrinks into the header →
 // Ashwath drives in from the right, brakes, then launches off left and pulls the black away
 // to reveal the hero loop behind it.
-// Plays on every load of the front page. With reduced motion (common on phones) a calm version plays instead.
+// Plays once per visitor (app/layout.tsx decides before paint; /?intro plays it again). With reduced motion (common on
+// phones) a calm version plays instead.
 import Image from "next/image";
 import { useRef } from "react";
 import gsap from "gsap";
@@ -19,7 +20,10 @@ declare global {
   }
 }
 
-function finish() {
+function finish(played = true) {
+  try {
+    if (played) localStorage.opened = "1";
+  } catch {} // storage is off: it plays again next time
   window.__introDone = true;
   document.documentElement.classList.add("intro-seen");
   unlock();
@@ -37,7 +41,7 @@ export default function Preloader() {
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (seen) {
         root.style.display = "none";
-        finish();
+        finish(false);
         return;
       }
 
@@ -231,13 +235,13 @@ export default function Preloader() {
   );
 
   return (
-    <div ref={ref} className="opening" aria-hidden="true">
+    <div ref={ref} className="opening">
       <svg className="pl-defs" width="0" height="0" aria-hidden="true">
         <filter id="pl-motion" x="-20%" y="0" width="140%" height="100%">
           <feGaussianBlur stdDeviation="0 0" />
         </filter>
       </svg>
-      <div className="pl">
+      <div className="pl" aria-hidden="true">
         <div className="pl-stage">
           <div className="pl-morph">
             <div className="pl-bar">
@@ -257,7 +261,7 @@ export default function Preloader() {
           <span className="d">0</span>
         </div>
       </div>
-      <div className="pl-road">
+      <div className="pl-road" aria-hidden="true">
         <div className="pl-car">
           <div className="pl-car-shadow" />
           <span className="pl-streak" />
@@ -268,7 +272,7 @@ export default function Preloader() {
           <Image className="pl-car-refl" src="/images/ashwath-side.png" alt="" width={1182} height={533} />
         </div>
       </div>
-      <button className="pl-skip" type="button" tabIndex={-1}>
+      <button className="pl-skip" type="button" aria-label="Skip the opening">
         Skip
       </button>
     </div>

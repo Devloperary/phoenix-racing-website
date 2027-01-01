@@ -1,7 +1,7 @@
 // The words of the 3D scenes: the two on the Ashwath page, and the turning car in the Garage: one entry per camera stop, in order.
 // Any stop can be linked to: /ashwath#car-3d-4 is the car's stop 4 (counting from 0).
 // The camera path and what moves at each stop are in components/story3d/car.ts and tsac.ts.
-export type Stop3D = { title: string; text?: string; steps?: string[] };
+type Stop3D = { title: string; text?: string; steps?: string[] };
 export type Story3D = {
   id: "car-3d" | "tsac-3d" | "garage-3d";
   /** said to screen readers, and shown under the picture when the 3D can't run */

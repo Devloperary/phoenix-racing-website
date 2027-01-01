@@ -37,8 +37,8 @@ export const members: Member[] = [
     photo: "rudraksh-nautiyal.webp",
     department: "Powertrain",
     position: "Co-Chairperson",
-    linkedin: "https://surl.li/tqhndp",
-  }, // short link as given in the form
+    linkedin: "https://www.linkedin.com/in/rudrakshnautiyal",
+  },
   {
     name: "Nisha Karade",
     photo: "nisha-karade-2.webp",
@@ -72,7 +72,7 @@ export const members: Member[] = [
     linkedin: li("krisha-shilodre-997310333"),
   },
   {
-    name: "Mandar Barge (Min verstappen)",
+    name: "Mandar Barge",
     photo: "mandar-barge-3.webp",
     department: "Chassis",
     position: "Manufacturing Head",

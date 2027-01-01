@@ -10,7 +10,7 @@ import { whenLoaded } from "@/lib/loading";
 
 gsap.registerPlugin(useGSAP);
 
-export type Photo = { src: string; w: number; h: number; alt: string; pos?: string };
+type Photo = { src: string; w: number; h: number; alt: string; pos?: string };
 
 type HeroProps = {
   title: string;

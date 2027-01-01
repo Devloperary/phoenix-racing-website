@@ -25,7 +25,8 @@ const grotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  openGraph: { siteName: "Phoenix Racing Electric", type: "website", locale: "en_IN" },
+  alternates: { canonical: "./" }, // each page names its own address
+  openGraph: { siteName: "Phoenix Racing Electric", type: "website", locale: "en_IN", url: "./" },
   title: { default: "Phoenix Racing Electric", template: "%s | Phoenix Racing Electric" },
   description:
     "Phoenix Racing Electric is the Formula Student electric team of SVNIT Surat. Meet Ashwath, the race car we designed and built.",
@@ -40,8 +41,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${archivo.variable} ${grotesk.variable} ${anton.variable}`} suppressHydrationWarning>
       <head>
-        {/* Marks JS as available before paint, so the front page's opening and the other pages' loading screen never flash. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');document.documentElement.classList.add(location.pathname==='/'?'is-loaded':'intro-seen')" }} />
+        {/* Marks JS as available before paint, so the front page's opening and the other pages' loading screen never flash.
+            The opening plays once per visitor; /?intro plays it again. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(c){c.add('js');if(location.pathname!=='/')return c.add('intro-seen');c.add('is-loaded');try{if(localStorage.opened&&!/[?&]intro/.test(location.search))c.add('intro-seen')}catch(e){}})(document.documentElement.classList)",
+          }}
+        />
       </head>
       <body>
         <PageLoader />

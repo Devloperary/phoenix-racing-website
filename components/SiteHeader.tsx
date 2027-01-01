@@ -58,6 +58,8 @@ export default function SiteHeader() {
     const t = tl.current;
     if (!t) return;
     document.documentElement.classList.toggle("menu-open", open); // the 3D tour waits (story3d/stage.ts)
+    // the page behind the menu can't be reached with the keyboard while it is open
+    for (const el of document.querySelectorAll("main, .site-footer, .skip")) el.toggleAttribute("inert", open);
     if (open) {
       document.body.style.overflow = "hidden";
       t.timeScale(1).play();
@@ -83,7 +85,7 @@ export default function SiteHeader() {
   return (
     <>
       <header className={`site-header${hidden && !open ? " is-hidden" : ""}${open ? " is-open" : ""}`}>
-        <Link href="/" className="brand" aria-label="Phoenix Racing Electric, home">
+        <Link href="/" className="brand" aria-label="Phoenix Racing Electric, home" onClick={() => setOpen(false)}>
           <Image src="/brand/phoenix-logo.png" alt="" width={40} height={40} priority />
           <span className="brand-name">
             Phoenix Racing <span>Electric</span>

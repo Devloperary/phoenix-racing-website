@@ -36,15 +36,6 @@ export const departments: { name: string; what: string }[] = [
   { name: "Business", what: "Sponsorship, media, finance and the business plan presentation." },
 ];
 
-// Where the team has been and where it goes next (the last entry is the next event).
-export const timeline: { when: string; title: string; text: string; next?: boolean }[] = [
-  { when: "2026", title: "Formula Bharat 2026", text: "Ashwath cleared technical inspection." },
-  { when: "Sep 2026", title: "Supra SAE India 2026", text: "Ashwath went to Buddh International Circuit as car EV-15." },
-  { when: "Next", title: "Formula Bharat 2028", text: "DLC03, our next car, is in design, with a new battery pack already being built.", next: true },
-];
-
-export const partners: string[] = ["K. Girdharlal", "Offside Works", "WhyPCB", "AGNI Motors", "SolidWorks", "MathWorks"];
-
 export const garageSteps: { title: string; text: string }[] = [
   { title: "Design", text: "Every part starts in CAD, sized against the rulebook and the loads it will see." },
   { title: "Simulate", text: "Vehicle dynamics and structural checks before metal is cut." },
@@ -52,12 +43,6 @@ export const garageSteps: { title: string; text: string }[] = [
   { title: "Wire", text: "The battery pack, high-voltage system and low-voltage electronics go in and get tested." },
   { title: "Inspect", text: "Mechanical and electrical inspection, then the tilt, rain and brake tests at the event." },
   { title: "Race", text: "Static events in front of judges, then the dynamic events on track." },
-];
-
-export const recruitment: { title: string; text: string }[] = [
-  { title: "Written test", text: "A short test on fundamentals for the department you apply to." },
-  { title: "Interview", text: "A conversation with the department leads about how you think and what you want to build." },
-  { title: "Junior training", text: "Three to four weeks of hands-on training before you join a department's work." },
 ];
 
 // "Then we built it": callouts on the side photo (public/images/ashwath-built.webp, from assets/photos/p10).

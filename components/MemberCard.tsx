@@ -21,7 +21,7 @@ export default function MemberCard({ m }: { m: Member }) {
   );
 }
 
-export function MemberLinks({ m }: { m: Member }) {
+function MemberLinks({ m }: { m: Member }) {
   if (!m.instagram && !m.linkedin) return null;
   return (
         <p className="mcard-links">

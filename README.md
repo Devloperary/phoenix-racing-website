@@ -11,6 +11,7 @@ npm run dev          # work on it at http://localhost:3000
 npm run build        # check that it builds
 npm run start        # serve the built site
 npm run lint         # check the code for mistakes
+npm test             # look at every page in a browser (see tests/pages.mjs for the two steps before it)
 ```
 
 ## Where things are
@@ -36,6 +37,15 @@ npm run lint         # check the code for mistakes
 - Images live in `public/`. Use `.webp` and keep them small; Next.js resizes them for each screen.
 - Keep the order of the style files in `app/globals.css`: later files can override earlier ones.
 - Run `npm run lint` and `npm run build` before pushing.
+- GitHub checks every push by itself (`.github/workflows/check.yml`): look for the green tick or red cross next to it.
+  The site still goes live when a check fails, so fix a red cross soon.
+
+## Good to know
+
+- The front page's opening plays once per visitor. To see it again, open `/?intro`.
+- Visitors' browsers keep photos and 3D files for a day, so someone who was here today may see a replaced photo a day later.
+- The browser may only load things from this site (`next.config.mjs`). To embed something from elsewhere, such as a
+  YouTube video or a map, add its address to the policy there first.
 
 ## Not in this repository
 

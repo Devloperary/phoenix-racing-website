@@ -173,7 +173,8 @@ export default function Story3D({ story, opening }: { story: Story; opening?: Re
             return (
               <div key={s.title} className={`s3d-stop${i === last ? " s3d-end" : ""}`}>
                 <div className="s3d-t">
-                  <H id={i ? undefined : `${story.id}-t`}>
+                  {/* under an opening the page's h1 comes right before, so these count as level 2 */}
+                  <H id={i ? undefined : `${story.id}-t`} aria-level={opening ? 2 : undefined}>
                     <Words>{s.title}</Words>
                   </H>
                   {s.text && (

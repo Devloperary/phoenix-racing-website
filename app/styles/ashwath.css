@@ -87,17 +87,9 @@
 }
 .ah-jumps {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 20px;
-  margin-top: 8px;
-}
-.ah-jumps a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--sky);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 5px;
+  gap: 8px;
+  width: max-content; /* wider than the text above it */
+  margin-top: 16px;
 }
 .ah-stats {
   list-style: none;
@@ -123,7 +115,7 @@
 .ah-stats small {
   margin-left: 6px;
   font-family: var(--body);
-  font-size: 0.42em;
+  font-size: max(0.75rem, 0.42em);
   font-weight: 500;
   color: var(--sky);
 }
@@ -147,9 +139,10 @@
     margin-top: 8px;
   }
   .ah-jumps {
-    gap: 0 14px;
-    margin-top: 2px;
-    font-size: clamp(0.82rem, 3.7vw, 1rem);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: auto;
+    margin-top: 12px;
   }
   .ah-stats {
     order: -1;
@@ -164,6 +157,28 @@
   }
   .ah-stats span {
     font-size: 0.82rem;
+  }
+}
+/* low screens, such as a phone on its side: smaller buttons, clear of the car and the edge */
+@media (min-aspect-ratio: 105/100) and (max-height: 680px) {
+  .ah-jumps {
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .ah-jumps .btn-jump {
+    --disc: 26px;
+    min-height: 40px;
+    gap: 9px;
+    padding: 0 6px 0 14px;
+    font-size: 0.85rem;
+  }
+  .ah-jumps .btn-jump::before {
+    right: 6px;
+  }
+}
+@media (min-aspect-ratio: 105/100) and (max-height: 500px) {
+  .ah-hint {
+    display: none;
   }
 }
 /* very short phone screens: keep the car clear of the numbers */
@@ -281,14 +296,8 @@
   color: var(--muted);
   line-height: 1.6;
 }
-.sys-3d {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-top: 10px;
-  color: var(--sky);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 5px;
+.sys .btn-jump {
+  margin-top: 14px;
 }
 .sys-story {
   margin-top: 24px;

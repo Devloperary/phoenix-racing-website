@@ -60,7 +60,7 @@ export default function CrewPage() {
         </dl>
       </section>
 
-      <section className="sec sec-team" aria-labelledby="team-title">
+      <section id="team" className="sec sec-team" aria-labelledby="team-title">
         <CrewGrid
           members={members.filter((m) => m.department !== ADVISORY)}
           departments={departments}
@@ -93,7 +93,7 @@ export default function CrewPage() {
           <p>The cover comes off at SVNIT, then the car rolls out on campus for the first time.</p>
         </div>
         {/* runs by itself, endlessly; the second copy makes the loop seamless and is hidden from screen readers */}
-        <div className="show-run">
+        <div className="show-run" tabIndex={0} role="group" aria-label="Show Run photos">
           {[0, 1].map((copy) => (
             <ul key={copy} aria-hidden={copy === 1} aria-label={copy === 0 ? "Show run photos" : undefined}>
               {unveiling.map(([src, alt, w, h]) => (
