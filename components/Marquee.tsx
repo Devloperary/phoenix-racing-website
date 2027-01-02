@@ -14,7 +14,7 @@ function Row({ logos, reverse }: { logos: Logo[]; reverse?: boolean }) {
           style={{ ["--colour" as string]: `url(/images/partners/${l.slug}-c.webp)` }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/images/partners/${l.slug}.webp`} alt={i < logos.length ? l.name : ""} width={l.w} height={l.h} />
+          <img src={`/images/partners/${l.slug}.webp`} alt={i < logos.length ? l.name : ""} width={l.w} height={l.h} loading="lazy" />
         </li>
       ))}
     </ul>

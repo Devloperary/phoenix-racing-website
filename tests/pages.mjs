@@ -1,7 +1,7 @@
 // A quick look at every page in a real browser, on a computer and a phone size. Fails on script errors, missing files,
 // broken links, a loading screen that never lifts, sideways scrolling, and words like "NaN" or "undefined".
 // It runs by itself on GitHub after every push (.github/workflows/check.yml). To run it here:
-//   npm install --no-save playwright
+//   npm install --no-save playwright   (it uses your own Google Chrome; without one, also run: npx playwright install chrome)
 //   npm run build, then npm start in one window and `npm test` in another
 import { chromium } from "playwright";
 
@@ -32,7 +32,7 @@ for (const viewport of SIZES) {
       await page.waitForFunction(() => ["is-loaded", "intro-seen"].every((c) => document.documentElement.classList.contains(c)), null, { timeout: 60_000 });
       const seen = await page.evaluate(() => ({
         wide: document.documentElement.scrollWidth - innerWidth,
-        odd: document.body.innerText.match(/\b(NaN|undefined|null|\[object Object\])\b/)?.[0],
+        odd: document.body.innerText.match(/\b(?:NaN|undefined|null)\b|\[object Object\]/)?.[0],
         titles: document.querySelectorAll("h1").length,
         locked: document.body.style.overflow === "hidden",
         links: [...document.querySelectorAll("a[href]")].map((a) => a.href),

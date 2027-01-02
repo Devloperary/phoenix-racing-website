@@ -75,13 +75,13 @@ export default function PageLoader() {
     const main = document.querySelector("main");
     if (!main) return;
     const wait = (i: HTMLImageElement) => {
-      if (i.naturalWidth) return;
+      if (i.complete) return; // already here, or already failed
       i.classList.add("img-wait");
       const done = () => i.classList.remove("img-wait");
       i.addEventListener("load", done, { once: true });
       i.addEventListener("error", done, { once: true });
     };
-    main.querySelectorAll("img").forEach(wait);
+    document.querySelectorAll<HTMLImageElement>("main img, .menu img").forEach(wait);
     // photos that are put in later, such as the car picked on the Garage's stage
     const added = new MutationObserver((list) => {
       for (const m of list)

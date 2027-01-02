@@ -147,7 +147,7 @@ export function carPalette(T: Textures): Palette {
         code: `
 float rT=length(vOP.xy),sw=1.-smoothstep(.2495,.2535,rT),aT=atan(vOP.y,vOP.x);
 roughnessFactor=mix(roughnessFactor,.55,sw);diffuseColor.rgb*=mix(1.+.35*sT.a,.62,sw);
-float ring=(smoothstep(.0006,.0,abs(rT-.2415))+smoothstep(.0006,.0,abs(rT-.2110))+smoothstep(.0011,.0,abs(rT-.2475)))*sw;
+float ring=(3.-smoothstep(0.,.0006,abs(rT-.2415))-smoothstep(0.,.0006,abs(rT-.2110))-smoothstep(0.,.0011,abs(rT-.2475)))*sw;
 normal=normalize(normal+vNM*normalize(vec3(vOP.xy,0.))*ring*.55+vNM*vec3(0.,0.,1.)*(1.-sw)*.10*sin(aT*260.+sT.a*30.));`,
       },
     ],

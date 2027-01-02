@@ -44,7 +44,7 @@ export default function NextCarPage() {
         </div>
         <figure className="wrap drawing">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/blueprint/frame-side.svg" alt="Side view line drawing of Ashwath's steel space frame" width={2388} height={1277} />
+          <img src="/blueprint/frame-side.svg" alt="Side view line drawing of Ashwath's steel space frame" width={2388} height={1277} loading="lazy" />
         </figure>
       </section>
 

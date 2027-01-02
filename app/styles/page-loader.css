@@ -118,3 +118,9 @@
     animation: none;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  /* the menu's large photo has an animation of its own, which starts once the photo is here */
+  .menu-shot.is-now .img-wait {
+    animation: img-wait 1.4s linear infinite;
+  }
+}

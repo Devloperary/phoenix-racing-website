@@ -299,6 +299,12 @@
 .sys .btn-jump {
   margin-top: 14px;
 }
+/* no 3D on this device: the picture stands in, so there is nothing to jump to */
+html:not(.js) .sys .btn-jump,
+main:has(#car-3d.is-flat) .sys [href^="#car-3d"],
+main:has(#tsac-3d.is-flat) .sys [href^="#tsac-3d"] {
+  display: none;
+}
 .sys-story {
   margin-top: 24px;
   padding: 18px 20px;

@@ -583,6 +583,14 @@ export function mountStage(root: HTMLElement, def: SceneDef, on: { progress(v: n
     redraw();
   });
 
+  const empty = () =>
+    scene.traverse((o) => {
+      if (!(o instanceof THREE.Mesh)) return;
+      if (o instanceof THREE.InstancedMesh) o.dispose();
+      o.geometry.dispose();
+      for (const m of [o.material].flat()) m.dispose();
+    });
+
   (async () => {
     // progress: mostly the download, then the textures, the parts and the shaders
     let got = 0;
@@ -603,6 +611,7 @@ export function mountStage(root: HTMLElement, def: SceneDef, on: { progress(v: n
     kit.textures = textures;
     model.scene.updateMatrixWorld(true);
     const a = await def.build(kit, model.scene);
+    if (stop.signal.aborted) return empty(); // the visitor left while the parts were being built
     step();
     size();
     // let the graphics driver prepare the shaders in the background
@@ -634,11 +643,7 @@ export function mountStage(root: HTMLElement, def: SceneDef, on: { progress(v: n
     watchView.disconnect();
     watchFar.disconnect();
     renderer.setAnimationLoop(null);
-    scene.traverse((o) => {
-      if (!(o instanceof THREE.Mesh)) return;
-      o.geometry.dispose();
-      for (const m of [o.material].flat()) m.dispose();
-    });
+    empty();
     scene.environment?.dispose();
     lens.dispose();
     renderer.dispose();

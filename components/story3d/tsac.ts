@@ -40,7 +40,7 @@ float mE=0.;
 if(uD>0.){
   float n=smoothstep(.2,.8,texture2D(uN,vWp.xy*.9+vWp.zy*.7).a),e=n*.30+(1.-vWp.y/1.35)*.70-(uD*1.06-.03);
   if(e<0.)discard;
-  mE=smoothstep(.035,0.,e);
+  mE=1.-smoothstep(0.,.035,e);
 }`,
             )
             .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(.25,1.1,2.2)*mE;");

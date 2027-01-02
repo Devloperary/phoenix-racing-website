@@ -30,12 +30,13 @@ export default function Showcase({
   flip?: boolean;
 }) {
   const [front, setFront] = useState(0);
-  const [held, setHeld] = useState(false); // mouse over the deck, or the keyboard on its buttons
+  const [over, setOver] = useState(false); // mouse over the deck
+  const [focused, setFocused] = useState(false); // keyboard on the deck's buttons
   const [stopped, setStopped] = useState(false); // pause button
   const still = useSyncExternalStore(subscribeMotion, reducedMotion, () => false); // reduced motion
   const touch = useRef<number | null>(null);
   const n = photos.length;
-  const running = !held && !stopped && !still;
+  const running = !over && !focused && !stopped && !still;
 
   const go = (step: number) => setFront((f) => (f + step + n) % n);
 
@@ -51,10 +52,10 @@ export default function Showcase({
       <div className="show-card">{children}</div>
       <div
         className="show-deck"
-        onMouseEnter={() => setHeld(true)}
-        onMouseLeave={() => setHeld(false)}
-        onFocus={(e) => e.target.matches(":focus-visible") && setHeld(true)}
-        onBlur={() => setHeld(false)}
+        onMouseEnter={() => setOver(true)}
+        onMouseLeave={() => setOver(false)}
+        onFocus={(e) => e.target.matches(":focus-visible") && setFocused(true)}
+        onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setFocused(false)}
       >
         <div
           className="show-stack"
